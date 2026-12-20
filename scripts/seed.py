@@ -1,0 +1,35 @@
+import json,pathlib,re
+root=pathlib.Path(__file__).resolve().parent.parent
+def write(p,d):
+ target=root/p
+ if target.exists() and not str(p).startswith('evals/'):
+  return
+ target.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+def source(id,title,url,locator):return dict(id=id,title=title,url=url,publisher='设计文档来源登记（待逐条复核）',locator=locator,status='pending',freshness_days=60)
+sources=[source('C22','常见类型移动互联网应用程序必要个人信息范围规定','https://www.miit.gov.cn/jgsj/xgj/gzdt/art/2021/art_4e535277ab4343ee9010dbbaf90aab64.html','第二、四、五条第（六）项'),source('C01','关于开展移动互联网应用程序备案工作的通知','https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2023/art_920db564162e4312916a01bed6540ad8.html','二（一）（四）（七）至（九）、三（二）'),source('C07','互联网宗教信息服务管理办法','https://www.miit.gov.cn/gyhxxhb/jgsj/cyzcyfgs/bmgz/xxtxl/art/2022/art_36c84b53178948ffba50dffaa7503cb1.html','第六条、第二十条'),source('C08','网络出版服务管理规定','https://www.nppa.gov.cn/xxgk/fdzdgknr/zcfg_210/bmgz_213/202112/P020221115748304315015.pdf','第二十七条及具体出版适用路径'),source('C06','互联网跟帖评论服务管理规定','https://www.cac.gov.cn/2022-11/16/c_1670253725725039.htm','第二、四、五条'),source('C05','关于进一步严格管理切实防止未成年人沉迷网络游戏的通知','https://www.nppa.gov.cn/xxfb/tzgs/202108/t20210830_666285.html','第一、二项'),source('W02','小程序开放的服务类目','https://developers.weixin.qq.com/miniprogram/product/material/','待导入适用主体、产品形态的完整目录行')]
+rules=[]
+def rule(id,domain,title,feature,applies,key,good,bad,sids,remedy,verification,roles=['运营'],stages=['submit','launch','operation'],strengths=['official_record']):
+ rules.append(dict(id=id,revision=1,domain=domain,title=title,lifecycle='draft',mandatory=True,severity='high',detector='facts',stages=stages,applies_if=applies,pass_if={'eq':[key,good]},fail_if={'eq':[key,bad]},sources=sids,evidence_keys=[key],strengths=strengths,owner_roles=roles,remedy=remedy,verification=verification,feature=feature,exceptions='以本项目实际业务、地区、主体、阶段和现行来源中的例外为准；事实未明不视为适用或豁免',counterexample='本规则的适用业务已由完整画像排除，或存在匹配目标的有效满足证据'))
+rule('CN-PRIVACY-LOCATION-001','domestic','普通邮寄购买不以非必要设备定位为条件','commerce',{'all':[{'eq':['business.commerce',True]},{'eq':['commerce.manual_address',True]}]},'commerce.location_gate','optional','required',['C22'],'解除普通邮寄下单对设备定位成功的依赖，保留手填地址、地址校验及用户主动使用的附近门店。','同一新构建、同一商品与测试环境：拒绝定位→手填地址→成功下单；允许定位组同样成功；进入普通结算不请求定位。',['开发','测试'],strengths=['runtime_observed'])
+rule('CN-FILING-001','domestic','本小程序备案状态与主办者相符','general',{'eq':['service.mainland',True]},'filing.status','valid_for_target','officially_unfiled',['C01'],'完成或更新本小程序备案，核对主办者、服务范围与展示。','导入与本 AppID 匹配的正式备案结果；网站备案或搜索无结果不能替代。',stages=['launch','operation'])
+rule('CN-GAME-PUBLISHING-001','domestic','游戏出版与适用运营路径','game',{'eq':['business.game',True]},'game.publication','valid_path','officially_denied',['C08'],'由运营核对具体作品、运营主体、出版审批及适用路径，依正式要求调整业务。','提供匹配游戏作品、主体、地区和阶段的正式出版或适用路径记录。')
+rule('CN-GAME-MINORS-001','domestic','游戏实名与未成年人防沉迷责任','game',{'eq':['business.game',True]},'game.minor_controls','verified','officially_noncompliant',['C05'],'核对平台承担和运营者承担的实名、防沉迷责任，补齐未履行部分。','平台承担部分提供能力及联调记录，核验未成年人各限制场景，不重复要求采集身份证。',strengths=['official_record','runtime_observed'])
+rule('CN-SOCIAL-GOVERNANCE-001','domestic','公开评论与内容处置','social',{'eq':['business.public_comments',True]},'social.governance','verified','officially_noncompliant',['C06'],'补齐实际公开评论场景适用的身份核验、举报和内容处置机制。','导入同版本的发布、举报、处置和申诉闭环记录；私密日记不直接适用公开评论义务。',['开发','测试','运营'],strengths=['runtime_observed','official_record'])
+rule('CN-RELIGION-LICENSE-001','domestic','公开宗教信息服务许可','religion',{'eq':['business.religious_information',True]},'religion.license','valid','officially_unlicensed',['C07'],'核对实际服务主体、许可证业务范围与公开栏目；按正式许可要求调整服务。','由运营提供签发机构可核验、与主体和范围匹配且有效的许可记录。')
+rule('CN-RELIGION-DONATION-001','domestic','互联网宗教名义募捐限制','religion',{'eq':['business.religious_information',True]},'religion.donation','absent_verified','observed',['C07'],'停止经核实受限的宗教名义网络募捐，核对实际收款路径和主体。','复验全部相关募捐、支付入口与远端配置；合法慈善活动按独立义务另审。',['产品','运营','测试'],strengths=['runtime_observed','official_record'])
+rule('WX-QUALIFICATION-001','wechat','实际业务对应账号类目审批','general',{'eq':['service.wechat',True]},'account.category_status','approved','denied',['W02'],'请管理员核对目标账号 / 服务类目 / 当前审批结果，导入完整范围及状态。','审批须与本 AppID、业务功能、主体和当前配置匹配；可申请、局部截图均不等于已获批。',strengths=['account_snapshot','official_record'])
+base=dict(schema_version='1.3',version='baseline-pending-1.3',fixture=False,sources=sources,rules=rules,catalog=dict(id='official-baseline-missing',complete=False,scope='尚未取得现行官方全量目录；分母未知',categories=[]))
+write(pathlib.Path('policy/baseline.json'),base)
+legacy=json.load(open(root/'docs/wechat-compliance/rule-catalog.json'))
+write(pathlib.Path('policy/legacy-mapping.json'),dict(schema_version='1.3',mappings=[dict(id=r['id'],previous_revision=r['revision'],status='preserved_draft',current_rule='WX-QUALIFICATION-001' if r['id']=='WX-QUALIFICATION-001' else None,reason='旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定') for r in legacy['rules']]))
+# 测试库不进入真实扫描默认路径，所有来源和证据明确标注 fixture。
+import copy,hashlib
+fixture=copy.deepcopy(base);fixture.update(version='fixture-reviewed-1.3',fixture=True,reviewed_by='fixture-rule-maintainer')
+for s in fixture['sources']:
+ s.update(status='verified',verified_at='2026-11-25',fixture=True,sha256=hashlib.sha256(('SIMULATED: '+s['id']).encode()).hexdigest(),retrieval_via='fixture')
+for r in fixture['rules']:r.update(lifecycle='active',reviewed_by='fixture-rule-maintainer')
+fixture['catalog']=dict(id='fixture-four-industries',complete=True,scope='仅限四行业模拟目录，不是微信全量目录',fixture=True,categories=[dict(id=x,path=[title],kind='minigame' if x=='game' else 'miniprogram',subjects=['enterprise'],status='open',mapping='reviewed',rule_ids=[r['id'] for r in rules if r['feature']==x or r['domain']=='wechat'],source_id='W02') for x,title in [('commerce','模拟商城'),('game','模拟小游戏'),('social','模拟社区'),('religion','模拟宗教信息')]])
+write(pathlib.Path('evals/policy.fixture.json'),fixture)
+write(pathlib.Path('templates/profile.json'),dict(schema_version='1.3',name='待审项目',appid=None,kind='unknown',stage='submit',subject='unknown',regions=['CN'],facts={'service.mainland':True,'service.wechat':True,'business.commerce':'unknown','business.game':'unknown','business.public_comments':'unknown','business.religious_information':'unknown','commerce.manual_address':'unknown','business.inventory_complete':'unknown'}))
+write(pathlib.Path('templates/evidence.json'),[dict(id='replace-with-evidence-id',key='account.category_status',value='unknown',strength='account_snapshot',appid='replace-with-target-appid',feature='general',stage='submit',collected_at='2026-11-25',build='replace-with-manifest-sha256',verified_by=None,scope_complete=False,reference='attachments/redacted-account-categories.png')])
+write(pathlib.Path('templates/update-config.json'),dict(timezone='Asia/Shanghai',schedules=[dict(name='wx-review-daily',cron='0 1 * * *',scope='daily'),dict(name='wx-review-weekly',cron='30 1 * * 1',scope='weekly'),dict(name='wx-review-catalog',cron='0 2 1 * *',scope='catalog')],cron_timezone='UTC',sources=[dict(id=s['id'],url=s['url'],min_length=500,scope='weekly' if s['id'].startswith('C') else 'daily') for s in sources]))

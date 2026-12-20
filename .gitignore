@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.review-state/
+review-out/
+demo-out/
+test-results/
+.DS_Store
+*.tgz

@@ -1,0 +1,172 @@
+{
+  "schema_version": "0.1",
+  "purpose": "设计研究来源登记，content_read 不代表规则已经通过专家审批或可自动阻断。",
+  "reference_project": {
+    "repository": "https://github.com/mjmirza/app-store-compliance",
+    "version": "2.5.1",
+    "commit": "ad76746e6304a7f623ecd50dbf9da91117a7d6f7",
+    "license_identifier_observed": "LicenseRef-OpenRoots-ORA-2.3",
+    "reuse_scope": "architecture_and_workflow_reference_only"
+  },
+  "sources": [
+    {
+      "id": "WX-SRC-OPS",
+      "title": "微信小程序平台运营规范",
+      "url": "https://developers.weixin.qq.com/miniprogram/product/",
+      "authority": "platform_policy",
+      "retrieved_on": "2026-11-23",
+      "retrieval_via": "jina_reader_of_official_url",
+      "retrieval_status": "content_read",
+      "retrieved_text_sha256": "da54a23a88017f8d671a2ced088698d4eb64d4db0074ab15c54621b0f1c4eb3d",
+      "locator": "2.3、2.4、2.5、2.14、2.15；启用规则前应逐条定位",
+      "policy_review_status": "pending",
+      "replacement_source_ids": []
+    },
+    {
+      "id": "WX-SRC-PRIVACY",
+      "title": "小程序隐私协议开发指南",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/user-privacy/PrivacyAuthorize",
+      "authority": "platform_technical",
+      "retrieved_on": "2026-11-23",
+      "retrieval_via": "jina_reader_of_official_url",
+      "retrieval_status": "content_read",
+      "retrieved_text_sha256": "af5d17368b1a12f6af88bc761b69dedbeaf269d3d04c3e2653403c10f774beda",
+      "locator": "接入流程；官方隐私授权弹窗；历史启用日期",
+      "policy_review_status": "pending",
+      "replacement_source_ids": []
+    },
+    {
+      "id": "WX-SRC-CONFIG",
+      "title": "小程序全局配置",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html",
+      "authority": "platform_technical",
+      "retrieved_on": "2026-11-23",
+      "retrieval_via": "jina_reader_of_official_url",
+      "retrieval_status": "content_read",
+      "retrieved_text_sha256": "b9a4b8ecf422c488a689772a60293b065dc6d80be07169f5dfc6104e22ff787e",
+      "locator": "pages、subpackages、requiredPrivateInfos、permission、plugins；各字段状态按正文核对",
+      "policy_review_status": "pending",
+      "replacement_source_ids": []
+    },
+    {
+      "id": "WX-SRC-NETWORK",
+      "title": "小程序网络能力",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html",
+      "authority": "platform_technical",
+      "retrieved_on": "2026-11-23",
+      "retrieval_via": "jina_reader_of_official_url",
+      "retrieval_status": "content_read",
+      "retrieved_text_sha256": "0318187e90a092201c1da0202e6ef433d23389cc7aaf52f8ed5e88f1c5b85115",
+      "locator": "服务器域名配置、云托管例外、局域网、跳过域名校验",
+      "policy_review_status": "pending",
+      "replacement_source_ids": []
+    },
+    {
+      "id": "WX-SRC-WEBVIEW",
+      "title": "web-view 组件",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html",
+      "authority": "platform_technical",
+      "retrieved_on": "2026-11-23",
+      "retrieval_via": "jina_reader_of_official_url",
+      "retrieval_status": "content_read",
+      "retrieved_text_sha256": "4a9dfc1e184da125794773935a639c1652289bbd408d944ad0f05294c696d5f1",
+      "locator": "主体支持范围、业务域名和功能限制",
+      "policy_review_status": "pending",
+      "replacement_source_ids": []
+    },
+    {
+      "id": "WX-SRC-VIRTUAL-BIZ",
+      "title": "虚拟支付 企业及个体户接入指引",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment.html",
+      "authority": "platform_technical",
+      "retrieved_on": "2026-11-23",
+      "retrieval_via": "jina_reader_of_official_url",
+      "retrieval_status": "content_read",
+      "retrieved_text_sha256": "e7fcac4d8e6056fe20ea73e0d52075fa8a3aafffdba460d211e2464afe8c0ad2",
+      "locator": "开通条件、终端能力、支付及发货流程；本设计不固定费率",
+      "policy_review_status": "pending",
+      "replacement_source_ids": []
+    },
+    {
+      "id": "WX-SRC-VIRTUAL-PERSON",
+      "title": "虚拟支付 个人接入指引",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment/person.html",
+      "authority": "platform_technical",
+      "retrieved_on": "2026-11-23",
+      "retrieval_via": "jina_reader_of_official_url",
+      "retrieval_status": "content_read",
+      "retrieved_text_sha256": "ddd7418b5fb71e334323ea36876018bca0e547f130e68e2de1ef6b4e4170abf7",
+      "locator": "个人主体开通条件、iOS 支付、服务端发货流程",
+      "policy_review_status": "pending",
+      "replacement_source_ids": []
+    },
+    {
+      "id": "WX-SRC-CHILD",
+      "title": "儿童个人信息网络保护规定",
+      "url": "https://www.cac.gov.cn/2019-08/23/c_1124913903.htm",
+      "authority": "law",
+      "retrieved_on": "2026-11-23",
+      "retrieval_via": "jina_reader_of_official_url",
+      "retrieval_status": "content_read",
+      "retrieved_text_sha256": "4a634276875d52878c729212e03957dcd4c30a46855d6f4cd3e445b24290218b",
+      "locator": "第二、三、八至十六、十九、二十条等；本次读取正文，未完成全法律体系适用评审",
+      "policy_review_status": "pending",
+      "replacement_source_ids": []
+    },
+    {
+      "id": "WX-SRC-CI",
+      "title": "miniprogram-ci",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/devtools/ci.html",
+      "authority": "platform_technical",
+      "retrieved_on": "2026-11-23",
+      "retrieval_via": "jina_reader_of_official_url",
+      "retrieval_status": "content_read",
+      "retrieved_text_sha256": "d40b7bbea03930da7c777edd481caa4b5a54a1b28f84b7ae942bf660eda61c0b",
+      "locator": "用于界定编译、预览和上传边界，不在审查工具中调用上传或预览",
+      "policy_review_status": "pending",
+      "replacement_source_ids": []
+    },
+    {
+      "id": "WX-SRC-AUTO",
+      "title": "小程序自动化",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/devtools/auto/",
+      "authority": "platform_technical",
+      "retrieved_on": "2026-11-23",
+      "retrieval_via": "jina_reader_of_official_url",
+      "retrieval_status": "content_read",
+      "retrieved_text_sha256": "4c1d954db0aa3503eda18e35a7eba57d8f793e92373cd781a73a52ef4c90c571",
+      "locator": "开发者工具自动化能力；不等同于所有终端真机覆盖",
+      "policy_review_status": "pending",
+      "replacement_source_ids": []
+    },
+    {
+      "id": "WX-SRC-PROJECT",
+      "title": "项目配置文件",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/devtools/projectconfig.html",
+      "authority": "platform_technical",
+      "retrieved_on": "2026-11-23",
+      "retrieval_via": "jina_reader_of_official_url",
+      "retrieval_status": "content_read",
+      "retrieved_text_sha256": "c381d72f0c5ba706b5cb92142e1241333d5dffaedd21ddf3c9bdea60c8b7d8dc",
+      "locator": "miniprogramRoot、项目类型和开发工具配置",
+      "policy_review_status": "pending",
+      "replacement_source_ids": []
+    },
+    {
+      "id": "WX-SRC-IOS-MOVED",
+      "title": "旧 iOS 虚拟支付页迁移提示",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment/ios.html",
+      "authority": "platform_technical",
+      "retrieved_on": "2026-11-23",
+      "retrieval_via": "jina_reader_of_official_url",
+      "retrieval_status": "moved",
+      "retrieved_text_sha256": "951f7232730d40c0150e83db0d78a15de206f948da79cd35472b714128f80b24",
+      "locator": "正文仅提示迁移；不能作为当前禁止或允许能力的独立依据",
+      "policy_review_status": "pending",
+      "replacement_source_ids": [
+        "WX-SRC-VIRTUAL-BIZ",
+        "WX-SRC-VIRTUAL-PERSON"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "schema_version": "0.1",
+  "example_only": true,
+  "target": {
+    "appid": null,
+    "source_digest": null,
+    "artifact_digest": null,
+    "base_library": null,
+    "wechat_version": null,
+    "terminal": "unknown",
+    "collected_on": "2026-11-23"
+  },
+  "mode": "gate",
+  "rule_pack": {
+    "id": "wx-review-design-example",
+    "version": "0.1-draft",
+    "digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "review_status": "pending"
+  },
+  "gate": "INCOMPLETE",
+  "exit_code": 3,
+  "coverage": [
+    {
+      "scope": "ordinary_miniprogram",
+      "state": "not_checked",
+      "evaluated_rules": 0,
+      "applicable_rules": 0,
+      "unknown_rules": 24,
+      "errors": [],
+      "limitations": [
+        "没有应用项目；没有扫描器；候选规则未审批。此文件只演示数据结构。"
+      ]
+    }
+  ],
+  "rule_results": [
+    {
+      "rule_id": "WX-PROJECT-001",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-PACKAGE-001",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-PACKAGE-002",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-PRIVACY-001",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-PRIVACY-002",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-PRIVACY-003",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-PRIVACY-004",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-PRIVACY-005",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-NETWORK-001",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-NETWORK-002",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-SDK-001",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-SECURITY-001",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-PAYMENT-001",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-PAYMENT-002",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-PAYMENT-003",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-PAYMENT-004",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-QUALIFICATION-001",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-METADATA-001",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-REVIEW-001",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-CONTENT-001",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-CONTENT-002",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-CHILD-001",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-CHILD-002",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    },
+    {
+      "rule_id": "WX-CHILD-003",
+      "applicability": "unknown",
+      "result": "unknown",
+      "evidence_refs": [],
+      "reason": "设计示例无应用输入；检测器未实现，规则待审批，未进行检查。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "EXAMPLE-MANUAL-001",
+      "rule_id": "WX-PROJECT-001",
+      "severity": "high",
+      "classification": "manual_required",
+      "standing": "platform_technical",
+      "policy_review_status": "pending",
+      "title": "尚未确定审查目标",
+      "reason": "示例没有项目或 AppID；不能将 0 个代码问题解读为合规。",
+      "location": {
+        "kind": "project",
+        "path": null,
+        "start_line": null,
+        "start_column": null,
+        "reference": "示例项目输入，不是用户项目文件位置"
+      },
+      "source_ids": [
+        "WX-SRC-PROJECT"
+      ],
+      "evidence_refs": [],
+      "fix": "实际使用时提供项目根目录及对应微信目标产物。",
+      "verification": "核对项目类型、AppID、miniprogramRoot 与待审构建身份。",
+      "gate_effect": "incomplete",
+      "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "evidence": [],
+  "attestations": [],
+  "unresolved_tasks": [
+    "提供应用及明确审查范围",
+    "实现并验证分析器",
+    "完成规则与官方来源审批"
+  ]
+}

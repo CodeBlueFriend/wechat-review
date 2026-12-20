@@ -1,0 +1,38 @@
+name: 微信规则候选监测
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 1 * * *'
+    - cron: '30 1 * * 1'
+    - cron: '0 2 1 * *'
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci && npm run build
+      - uses: actions/cache@v4
+        with:
+          path: .review-state
+          key: policy-state-${{ github.run_id }}
+          restore-keys: policy-state-
+      - name: 仅生成候选，不自动发布
+        env:
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          case "$EVENT_SCHEDULE" in
+            '30 1 * * 1') scope=weekly ;;
+            '0 2 1 * *') scope=catalog ;;
+            *) scope=daily ;;
+          esac
+          node bin/wx-review.mjs rules propose-update --online --scope "$scope"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rule-candidates
+          path: .review-state/

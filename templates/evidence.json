@@ -1,0 +1,16 @@
+[
+  {
+    "id": "replace-with-evidence-id",
+    "key": "account.category_status",
+    "value": "unknown",
+    "strength": "account_snapshot",
+    "appid": "replace-with-target-appid",
+    "feature": "general",
+    "stage": "submit",
+    "collected_at": "2026-11-25",
+    "build": "replace-with-manifest-sha256",
+    "verified_by": null,
+    "scope_complete": false,
+    "reference": "attachments/redacted-account-categories.png"
+  }
+]

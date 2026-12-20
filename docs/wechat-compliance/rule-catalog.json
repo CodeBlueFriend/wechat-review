@@ -1,0 +1,894 @@
+{
+  "schema_version": "0.1",
+  "design_only": true,
+  "notice": "WX 为内部设计编号。所有规则为草案，扫描器未实现，来源未完成逐项审批；不得直接用于自动放行或阻断。",
+  "predicate_semantics": {
+    "missing_or_unknown_fact": "unknown",
+    "all": "任一 false 为 false；全 true 为 true；其余为 unknown",
+    "any": "任一 true 为 true；全 false 为 false；其余为 unknown",
+    "unknown_applicability": "生成范围核验任务；禁止当作 false 跳过"
+  },
+  "rules": [
+    {
+      "id": "WX-PROJECT-001",
+      "revision": 1,
+      "title": "目标与待审产物可识别",
+      "domain": "project",
+      "severity": "high",
+      "standing": "platform_technical",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M1",
+      "source_ids": [
+        "WX-SRC-PROJECT",
+        "WX-SRC-CONFIG"
+      ],
+      "applicability": {
+        "field": "target.kind",
+        "op": "eq",
+        "value": "wechat_miniprogram"
+      },
+      "detector_id": "target.identity",
+      "confirmation_requirement": "配置、AppID 和目标产物相互对应；不能识别时给出 incomplete，不定性业务违规。",
+      "required_evidence": [
+        "项目配置",
+        "选定目标",
+        "产物清单",
+        "构建身份"
+      ],
+      "counterexample": "纯网页或插件本体不当作普通小程序",
+      "fix": "指定小程序根目录、正确目标与待审产物",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-PACKAGE-001",
+      "revision": 1,
+      "title": "页面分包组件引用完整",
+      "domain": "package",
+      "severity": "high",
+      "standing": "platform_technical",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M1",
+      "source_ids": [
+        "WX-SRC-CONFIG"
+      ],
+      "applicability": {
+        "field": "target.kind",
+        "op": "eq",
+        "value": "wechat_miniprogram"
+      },
+      "detector_id": "artifact.references",
+      "confirmation_requirement": "解析实际产物的页面和组件引用后，能证明必需文件缺失。",
+      "required_evidence": [
+        "app.json",
+        "页面及组件配置",
+        "产物文件图"
+      ],
+      "counterexample": "未打包的源码样例和其他端文件不参与此判断",
+      "fix": "修正路径、大小写、分包及编译输出",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-PACKAGE-002",
+      "revision": 1,
+      "title": "打包内容与资源约束",
+      "domain": "package",
+      "severity": "high",
+      "standing": "platform_technical",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M2",
+      "source_ids": [
+        "WX-SRC-CI"
+      ],
+      "applicability": {
+        "field": "target.kind",
+        "op": "eq",
+        "value": "wechat_miniprogram"
+      },
+      "detector_id": "artifact.constraints",
+      "confirmation_requirement": "按本次实际打包清单和已核实版本限制判断；限制数值来源缺失则 unknown。",
+      "required_evidence": [
+        "包清单",
+        "目标版本",
+        "有效的约束参数来源"
+      ],
+      "counterexample": "源码目录体积不等于上传包体积",
+      "fix": "调整打包策略、资源及分包；重新提供产物清单",
+      "gate_eligible_after_review": true,
+      "source_gap": "需补充当前打包约束的条款和数值"
+    },
+    {
+      "id": "WX-PRIVACY-001",
+      "revision": 1,
+      "title": "隐私接口与后台声明一致",
+      "domain": "privacy",
+      "severity": "high",
+      "standing": "platform_policy",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M1",
+      "source_ids": [
+        "WX-SRC-OPS",
+        "WX-SRC-PRIVACY"
+      ],
+      "applicability": {
+        "all": [
+          {
+            "field": "target.kind",
+            "op": "eq",
+            "value": "wechat_miniprogram"
+          },
+          {
+            "field": "features.personal_information",
+            "op": "eq",
+            "value": "yes"
+          }
+        ]
+      },
+      "detector_id": "privacy.declarations",
+      "confirmation_requirement": "在调用证据、接口映射及匹配的后台快照均有效时确认声明不匹配。",
+      "required_evidence": [
+        "调用点",
+        "数据类别映射",
+        "后台隐私指引",
+        "AppID/产物绑定"
+      ],
+      "counterexample": "缺少本地隐私 JSON 不证明后台没填；未使用开发依赖不算实际采集",
+      "fix": "补齐准确披露，删除不必要采集或修正实际行为",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-PRIVACY-002",
+      "revision": 1,
+      "title": "采集前隐私授权",
+      "domain": "privacy",
+      "severity": "high",
+      "standing": "platform_policy",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M2",
+      "source_ids": [
+        "WX-SRC-OPS",
+        "WX-SRC-PRIVACY"
+      ],
+      "applicability": {
+        "all": [
+          {
+            "field": "target.kind",
+            "op": "eq",
+            "value": "wechat_miniprogram"
+          },
+          {
+            "field": "features.personal_information",
+            "op": "eq",
+            "value": "yes"
+          }
+        ]
+      },
+      "detector_id": "privacy.consent_flow",
+      "confirmation_requirement": "证明在无有效同意时发生采集，并考虑平台官方弹窗和 SDK 内部流程。",
+      "required_evidence": [
+        "触发及调用路径",
+        "基础库",
+        "同意状态",
+        "真机/测试记录"
+      ],
+      "counterexample": "没有自定义弹窗或旧启用字段不构成缺授权",
+      "fix": "按功能触发授权并正确处理平台同意状态",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-PRIVACY-003",
+      "revision": 1,
+      "title": "拒绝授权后的可用服务",
+      "domain": "privacy",
+      "severity": "high",
+      "standing": "platform_policy",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M2",
+      "source_ids": [
+        "WX-SRC-OPS"
+      ],
+      "applicability": {
+        "all": [
+          {
+            "field": "target.kind",
+            "op": "eq",
+            "value": "wechat_miniprogram"
+          },
+          {
+            "field": "features.personal_information",
+            "op": "eq",
+            "value": "yes"
+          }
+        ]
+      },
+      "detector_id": "privacy.denial_flow",
+      "confirmation_requirement": "拒绝某项授权后，可独立提供且不依赖该数据的服务被全局阻断。",
+      "required_evidence": [
+        "拒绝流程记录",
+        "功能与数据必要性说明"
+      ],
+      "counterexample": "确实依赖所拒绝权限的单项功能不可用不等于全部服务退出",
+      "fix": "为拒绝授权设计降级路径并保留独立服务",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-PRIVACY-004",
+      "revision": 1,
+      "title": "定位声明用途及能力",
+      "domain": "privacy",
+      "severity": "high",
+      "standing": "platform_technical",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M1",
+      "source_ids": [
+        "WX-SRC-CONFIG"
+      ],
+      "applicability": {
+        "all": [
+          {
+            "field": "target.kind",
+            "op": "eq",
+            "value": "wechat_miniprogram"
+          },
+          {
+            "field": "features.location",
+            "op": "eq",
+            "value": "yes"
+          }
+        ]
+      },
+      "detector_id": "privacy.location_config",
+      "confirmation_requirement": "所用具体 API 在对应规则版本要求声明而产物缺失；后台能力另行核验。",
+      "required_evidence": [
+        "定位调用点",
+        "requiredPrivateInfos/permission",
+        "API版本映射",
+        "后台权限"
+      ],
+      "counterexample": "其他敏感 API 不机械要求写入 requiredPrivateInfos",
+      "fix": "按实际接口补声明和具体用途，核对后台开通",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-PRIVACY-005",
+      "revision": 1,
+      "title": "个人信息删除请求处理",
+      "domain": "privacy",
+      "severity": "high",
+      "standing": "platform_policy",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M2",
+      "source_ids": [
+        "WX-SRC-OPS"
+      ],
+      "applicability": {
+        "all": [
+          {
+            "field": "target.kind",
+            "op": "eq",
+            "value": "wechat_miniprogram"
+          },
+          {
+            "field": "features.personal_information",
+            "op": "eq",
+            "value": "yes"
+          }
+        ]
+      },
+      "detector_id": "privacy.deletion_evidence",
+      "confirmation_requirement": "真实请求的处理失败证据或可复现的失效路径；后台未提供时列人工项。",
+      "required_evidence": [
+        "应用处理入口",
+        "删除请求记录",
+        "服务端处理",
+        "法定保留说明"
+      ],
+      "counterexample": "客户端没有名为 deleteAccount 的函数不是删除机制不存在",
+      "fix": "提供可用的删除请求路径并落实关联数据处理",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-NETWORK-001",
+      "revision": 1,
+      "title": "通信配置与域名能力",
+      "domain": "network",
+      "severity": "high",
+      "standing": "platform_technical",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M1",
+      "source_ids": [
+        "WX-SRC-NETWORK"
+      ],
+      "applicability": {
+        "all": [
+          {
+            "field": "target.kind",
+            "op": "eq",
+            "value": "wechat_miniprogram"
+          },
+          {
+            "field": "features.network",
+            "op": "eq",
+            "value": "yes"
+          }
+        ]
+      },
+      "detector_id": "network.allowed_endpoints",
+      "confirmation_requirement": "实际通信种类、端点和对应后台配置可比对，排除云能力与局域网适用例外。",
+      "required_evidence": [
+        "端点及 API 类型",
+        "后台服务器域名",
+        "云能力/局域网事实"
+      ],
+      "counterexample": "urlCheck=false 仅是开发配置；云托管不一律要求普通域名白名单",
+      "fix": "修正对应能力配置、环境地址及协议",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-NETWORK-002",
+      "revision": 1,
+      "title": "web-view 主体及业务域名",
+      "domain": "network",
+      "severity": "high",
+      "standing": "platform_technical",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M1",
+      "source_ids": [
+        "WX-SRC-WEBVIEW"
+      ],
+      "applicability": {
+        "all": [
+          {
+            "field": "target.kind",
+            "op": "eq",
+            "value": "wechat_miniprogram"
+          },
+          {
+            "field": "features.webview",
+            "op": "eq",
+            "value": "yes"
+          }
+        ]
+      },
+      "detector_id": "network.webview_scope",
+      "confirmation_requirement": "web-view 产物引用及主体/业务域名不满足相应官方条件。",
+      "required_evidence": [
+        "模板引用",
+        "实际URL",
+        "主体",
+        "业务域名快照"
+      ],
+      "counterexample": "允许打开的内容例外按官方文档处理；存在外链不直接定性违规",
+      "fix": "核对主体适用范围、业务域名与实际网页",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-SDK-001",
+      "revision": 1,
+      "title": "SDK插件数据披露",
+      "domain": "sdk",
+      "severity": "high",
+      "standing": "platform_policy",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M2",
+      "source_ids": [
+        "WX-SRC-OPS",
+        "WX-SRC-PRIVACY",
+        "WX-SRC-CONFIG"
+      ],
+      "applicability": {
+        "field": "target.kind",
+        "op": "eq",
+        "value": "wechat_miniprogram"
+      },
+      "detector_id": "sdk.inventory_and_disclosure",
+      "confirmation_requirement": "实际打包或使用的组件具有可证实的数据行为，与有效披露不一致。",
+      "required_evidence": [
+        "锁文件",
+        "打包清单",
+        "插件身份版本",
+        "SDK数据说明",
+        "披露"
+      ],
+      "counterexample": "仅安装但没打包或使用的开发依赖不等同采集",
+      "fix": "补充SDK及接收方披露，移除不必要组件并验证流量",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-SECURITY-001",
+      "revision": 1,
+      "title": "前端产物秘密泄露",
+      "domain": "security",
+      "severity": "critical",
+      "standing": "platform_policy",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M1",
+      "source_ids": [
+        "WX-SRC-OPS"
+      ],
+      "applicability": {
+        "field": "target.kind",
+        "op": "eq",
+        "value": "wechat_miniprogram"
+      },
+      "detector_id": "security.bundled_secrets",
+      "confirmation_requirement": "确认秘密类型及产物暴露，不在报告中复述秘密值。",
+      "required_evidence": [
+        "产物位置",
+        "秘密用途",
+        "脱敏指纹",
+        "安全复核"
+      ],
+      "counterexample": "AppID、公钥、占位符和高熵随机值不自动视为服务端私钥",
+      "fix": "移至服务端并按需要撤销轮换已暴露秘密",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-PAYMENT-001",
+      "revision": 1,
+      "title": "商品终端与支付渠道",
+      "domain": "payment",
+      "severity": "high",
+      "standing": "platform_policy",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M2",
+      "source_ids": [
+        "WX-SRC-OPS",
+        "WX-SRC-VIRTUAL-BIZ",
+        "WX-SRC-VIRTUAL-PERSON"
+      ],
+      "applicability": {
+        "all": [
+          {
+            "field": "target.kind",
+            "op": "eq",
+            "value": "wechat_miniprogram"
+          },
+          {
+            "field": "features.payments",
+            "op": "eq",
+            "value": "yes"
+          }
+        ]
+      },
+      "detector_id": "payment.channel_matrix",
+      "confirmation_requirement": "商品类型、主体、终端、能力开通与可复现支付路径形成完整证据。",
+      "required_evidence": [
+        "商品画像",
+        "主体类目",
+        "终端",
+        "支付能力",
+        "交易路径"
+      ],
+      "counterexample": "requestPayment 或会员文案单独出现不等于违规；个人/iOS不能一概禁止",
+      "fix": "选择适用能力并移除不符合当前规则的交易引导",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-PAYMENT-002",
+      "revision": 1,
+      "title": "交易交付退款说明一致",
+      "domain": "payment",
+      "severity": "high",
+      "standing": "platform_policy",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M2",
+      "source_ids": [
+        "WX-SRC-OPS"
+      ],
+      "applicability": {
+        "all": [
+          {
+            "field": "target.kind",
+            "op": "eq",
+            "value": "wechat_miniprogram"
+          },
+          {
+            "field": "features.payments",
+            "op": "eq",
+            "value": "yes"
+          }
+        ]
+      },
+      "detector_id": "payment.disclosures_and_refund",
+      "confirmation_requirement": "购买前说明与实际权益、退款路径存在可复现冲突。",
+      "required_evidence": [
+        "页面/简介",
+        "商品配置",
+        "订单及退款测试证据"
+      ],
+      "counterexample": "未提供退款代码只能列未知，不能推断拒绝退款",
+      "fix": "明确价格与权益，提供符合适用规则的退款路径",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-PAYMENT-003",
+      "revision": 1,
+      "title": "支付权威确认与幂等发货",
+      "domain": "payment",
+      "severity": "critical",
+      "standing": "platform_technical",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M2",
+      "source_ids": [
+        "WX-SRC-VIRTUAL-BIZ",
+        "WX-SRC-VIRTUAL-PERSON"
+      ],
+      "applicability": {
+        "all": [
+          {
+            "field": "target.kind",
+            "op": "eq",
+            "value": "wechat_miniprogram"
+          },
+          {
+            "field": "features.payments",
+            "op": "eq",
+            "value": "yes"
+          }
+        ]
+      },
+      "detector_id": "payment.server_fulfillment",
+      "confirmation_requirement": "有服务端代码或有效测试证明伪造/重复回调能错误发放权益；缺后端证据只待核验。",
+      "required_evidence": [
+        "服务端验证",
+        "平台通知或查单",
+        "订单归属金额",
+        "幂等测试"
+      ],
+      "counterexample": "前端 success 回调存在不证明服务端未校验",
+      "fix": "以适用的权威支付状态发货，验证签名、订单关联及幂等",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-PAYMENT-004",
+      "revision": 1,
+      "title": "订阅自动续费及扣费",
+      "domain": "payment",
+      "severity": "high",
+      "standing": "platform_policy",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M2",
+      "source_ids": [
+        "WX-SRC-OPS"
+      ],
+      "applicability": {
+        "all": [
+          {
+            "all": [
+              {
+                "field": "target.kind",
+                "op": "eq",
+                "value": "wechat_miniprogram"
+              },
+              {
+                "field": "features.payments",
+                "op": "eq",
+                "value": "yes"
+              }
+            ]
+          },
+          {
+            "field": "features.recurring_charge",
+            "op": "eq",
+            "value": "yes"
+          }
+        ]
+      },
+      "detector_id": "payment.recurring_capability",
+      "confirmation_requirement": "先补齐适用的最新专项官方来源，再比对开通、扣费与取消路径。",
+      "required_evidence": [
+        "专项规则",
+        "能力开通",
+        "授权",
+        "价格周期",
+        "取消和退款记录"
+      ],
+      "counterexample": "持续提供会员服务不等于自动续扣",
+      "fix": "按真实能力说明周期、授权与取消方式并补齐专项核验",
+      "gate_eligible_after_review": true,
+      "source_gap": "需补充当前订阅/自动扣费专项规则，不以通用运营规范替代"
+    },
+    {
+      "id": "WX-QUALIFICATION-001",
+      "revision": 1,
+      "title": "主体类目及资质",
+      "domain": "qualification",
+      "severity": "high",
+      "standing": "platform_policy",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M2",
+      "source_ids": [
+        "WX-SRC-OPS"
+      ],
+      "applicability": {
+        "field": "target.kind",
+        "op": "eq",
+        "value": "wechat_miniprogram"
+      },
+      "detector_id": "qualification.scope_and_proofs",
+      "confirmation_requirement": "业务功能与后台类目或有效资质不一致，并由可核验资料支持。",
+      "required_evidence": [
+        "主体类目快照",
+        "资质有效性",
+        "真实功能场景"
+      ],
+      "counterexample": "不从 AppID 推断主体，也不从源码推断资质不存在",
+      "fix": "选择对应类目，补齐真实有效资质或调整业务范围",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-METADATA-001",
+      "revision": 1,
+      "title": "提审资料与实际功能",
+      "domain": "metadata",
+      "severity": "high",
+      "standing": "platform_policy",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M1",
+      "source_ids": [
+        "WX-SRC-OPS"
+      ],
+      "applicability": {
+        "field": "target.kind",
+        "op": "eq",
+        "value": "wechat_miniprogram"
+      },
+      "detector_id": "metadata.consistency",
+      "confirmation_requirement": "资料中具体声明与该构建功能存在可证实不一致。",
+      "required_evidence": [
+        "名称简介截图",
+        "对应构建",
+        "实际场景"
+      ],
+      "counterexample": "宣传措辞需结合上下文，不机械套苹果字符数规则",
+      "fix": "修改不准确资料，提供真实功能截图和清楚说明",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-REVIEW-001",
+      "revision": 1,
+      "title": "审核路径及服务可用性",
+      "domain": "readiness",
+      "severity": "high",
+      "standing": "engineering_recommendation",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M1",
+      "source_ids": [
+        "WX-SRC-OPS"
+      ],
+      "applicability": {
+        "field": "target.kind",
+        "op": "eq",
+        "value": "wechat_miniprogram"
+      },
+      "detector_id": "readiness.accessibility",
+      "confirmation_requirement": "实际验证显示审核所需页面不可达、服务不可用或测试说明失效；作为准备度问题报告。",
+      "required_evidence": [
+        "测试路径",
+        "脱敏账号引用",
+        "QA记录",
+        "构建及环境"
+      ],
+      "counterexample": "当前没有测试记录不等于账号一定无效",
+      "fix": "补充可复现审核步骤和可用测试环境并核验",
+      "gate_eligible_after_review": false,
+      "source_gap": null
+    },
+    {
+      "id": "WX-CONTENT-001",
+      "revision": 1,
+      "title": "强制分享关注与诱导路径",
+      "domain": "content",
+      "severity": "high",
+      "standing": "platform_policy",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M2",
+      "source_ids": [
+        "WX-SRC-OPS"
+      ],
+      "applicability": {
+        "field": "target.kind",
+        "op": "eq",
+        "value": "wechat_miniprogram"
+      },
+      "detector_id": "content.coercion_flow",
+      "confirmation_requirement": "适用条款明确且实际流程证明存在不当强制条件。",
+      "required_evidence": [
+        "文案",
+        "操作条件",
+        "解锁路径",
+        "运行证据"
+      ],
+      "counterexample": "正常分享按钮、合规营销场景不凭关键词定性",
+      "fix": "移除违规强制条件并提供正常功能入口",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-CONTENT-002",
+      "revision": 1,
+      "title": "审核与实际服务一致",
+      "domain": "content",
+      "severity": "critical",
+      "standing": "platform_policy",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M2",
+      "source_ids": [
+        "WX-SRC-OPS"
+      ],
+      "applicability": {
+        "field": "target.kind",
+        "op": "eq",
+        "value": "wechat_miniprogram"
+      },
+      "detector_id": "content.review_evasion",
+      "confirmation_requirement": "明确规则及证据表明针对审核身份隐藏违规业务或提供不同类目服务。",
+      "required_evidence": [
+        "远程配置",
+        "身份条件",
+        "运行对比",
+        "业务证据"
+      ],
+      "counterexample": "普通灰度、地域合规差异、实验开关不直接定性为规避审核",
+      "fix": "使提审及运营功能一致，移除对抗审核逻辑",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-CHILD-001",
+      "revision": 1,
+      "title": "儿童保护规则与监护人同意",
+      "domain": "children",
+      "severity": "high",
+      "standing": "law",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M2",
+      "source_ids": [
+        "WX-SRC-CHILD"
+      ],
+      "applicability": {
+        "all": [
+          {
+            "field": "target.kind",
+            "op": "eq",
+            "value": "wechat_miniprogram"
+          },
+          {
+            "field": "audience.processes_under14_data",
+            "op": "eq",
+            "value": "yes"
+          }
+        ]
+      },
+      "detector_id": "children.guardian_consent",
+      "confirmation_requirement": "适用儿童信息处理条件成立且专门规则/同意义务确有未满足证据。",
+      "required_evidence": [
+        "适用范围",
+        "专门规则",
+        "告知",
+        "同意及撤回记录"
+      ],
+      "counterexample": "普通教育工具不自动证明收集儿童个人信息",
+      "fix": "建立适用的专门规则和监护人同意机制",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    },
+    {
+      "id": "WX-CHILD-002",
+      "revision": 1,
+      "title": "儿童付费和外部跳转门槛",
+      "domain": "children",
+      "severity": "high",
+      "standing": "engineering_recommendation",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M2",
+      "source_ids": [
+        "WX-SRC-CHILD"
+      ],
+      "applicability": {
+        "all": [
+          {
+            "field": "target.kind",
+            "op": "eq",
+            "value": "wechat_miniprogram"
+          },
+          {
+            "field": "audience.child_access",
+            "op": "eq",
+            "value": "yes"
+          }
+        ]
+      },
+      "detector_id": "children.risky_navigation",
+      "confirmation_requirement": "定位儿童可触达付费及外部路径并交由负责人复核；不冒充统一平台强制样式。",
+      "required_evidence": [
+        "页面跳转图",
+        "付款及外部内容",
+        "家长操作测试"
+      ],
+      "counterexample": "外链存在不等于禁止，算术题不等于监护人身份验证",
+      "fix": "评估并设计合适的监护人介入及风险提示",
+      "gate_eligible_after_review": false,
+      "source_gap": null
+    },
+    {
+      "id": "WX-CHILD-003",
+      "revision": 1,
+      "title": "儿童数据最小化及第三方处理",
+      "domain": "children",
+      "severity": "high",
+      "standing": "law",
+      "lifecycle": "draft",
+      "implementation_status": "not_implemented",
+      "planned_stage": "M2",
+      "source_ids": [
+        "WX-SRC-CHILD"
+      ],
+      "applicability": {
+        "all": [
+          {
+            "field": "target.kind",
+            "op": "eq",
+            "value": "wechat_miniprogram"
+          },
+          {
+            "field": "audience.processes_under14_data",
+            "op": "eq",
+            "value": "yes"
+          }
+        ]
+      },
+      "detector_id": "children.data_lifecycle",
+      "confirmation_requirement": "儿童范围成立且实际数据流程违反相应明确义务；不可见部分列待核验。",
+      "required_evidence": [
+        "数据目的范围",
+        "保存及删除",
+        "权限",
+        "SDK接收方及处理协议"
+      ],
+      "counterexample": "仅扫描客户端不能证明后端保存、安全和组织责任均已落实",
+      "fix": "减少采集，落实适用的保存安全、第三方责任和删除流程",
+      "gate_eligible_after_review": true,
+      "source_gap": null
+    }
+  ]
+}

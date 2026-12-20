@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.3",
+  "mappings": [
+    {
+      "id": "WX-PROJECT-001",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-PACKAGE-001",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-PACKAGE-002",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-PRIVACY-001",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-PRIVACY-002",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-PRIVACY-003",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-PRIVACY-004",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-PRIVACY-005",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-NETWORK-001",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-NETWORK-002",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-SDK-001",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-SECURITY-001",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-PAYMENT-001",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-PAYMENT-002",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-PAYMENT-003",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-PAYMENT-004",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-QUALIFICATION-001",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": "WX-QUALIFICATION-001",
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-METADATA-001",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-REVIEW-001",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-CONTENT-001",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-CONTENT-002",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-CHILD-001",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-CHILD-002",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    },
+    {
+      "id": "WX-CHILD-003",
+      "previous_revision": 1,
+      "status": "preserved_draft",
+      "current_rule": null,
+      "reason": "旧编号保留；仅有技术现象或未经复核的来源不得形成正式合规判定"
+    }
+  ]
+}

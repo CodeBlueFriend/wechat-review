@@ -1,0 +1,806 @@
+{
+  "schema_version": "1.3",
+  "registered_from_design": true,
+  "sources": [
+    {
+      "source_id": "C01-1",
+      "design_index": "C01",
+      "title": "工信部正式通知",
+      "topic": "小程序备案",
+      "url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2023/art_920db564162e4312916a01bed6540ad8.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "工信部信管〔2023〕105 号，境内服务、行业主管部门文件、编号公示、查询与变更"
+    },
+    {
+      "source_id": "C01-2",
+      "design_index": "C01",
+      "title": "工信部备案系统",
+      "topic": "小程序备案",
+      "url": "https://beian.miit.gov.cn/",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "工信部信管〔2023〕105 号，境内服务、行业主管部门文件、编号公示、查询与变更"
+    },
+    {
+      "source_id": "C02-1",
+      "design_index": "C02",
+      "title": "移动互联网应用程序信息服务管理规定",
+      "topic": "信息与电信服务",
+      "url": "https://www.cac.gov.cn/2022-06/14/c_1656821626455324.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "应用提供者和分发者的责任分工，经营性许可、非经营性备案、业务分类"
+    },
+    {
+      "source_id": "C02-2",
+      "design_index": "C02",
+      "title": "互联网信息服务管理办法",
+      "topic": "信息与电信服务",
+      "url": "https://cqca.miit.gov.cn/zwgk/zcwj/flfg/art/2026/art_3aa3d50dbe1648fda74aeab4f39b2db1.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "应用提供者和分发者的责任分工，经营性许可、非经营性备案、业务分类"
+    },
+    {
+      "source_id": "C02-3",
+      "design_index": "C02",
+      "title": "电信业务分类目录",
+      "topic": "信息与电信服务",
+      "url": "https://www.miit.gov.cn/jgsj/xgj/ywzy/art/2015/art_0f8a2c5a697541a696aed32505f0985c.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "应用提供者和分发者的责任分工，经营性许可、非经营性备案、业务分类"
+    },
+    {
+      "source_id": "C03-1",
+      "design_index": "C03",
+      "title": "个人信息保护法",
+      "topic": "个人信息",
+      "url": "https://www.miit.gov.cn/jgsj/zfs/fl/art/2022/art_515a4b20c12f430eab54bb4f56d89f56.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "处理依据、必要性、敏感信息、儿童、个人权利及人脸识别专项"
+    },
+    {
+      "source_id": "C03-2",
+      "design_index": "C03",
+      "title": "人脸识别技术应用安全管理办法",
+      "topic": "个人信息",
+      "url": "https://www.cac.gov.cn/2025-03/21/c_1744174262156096.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "处理依据、必要性、敏感信息、儿童、个人权利及人脸识别专项"
+    },
+    {
+      "source_id": "C04-1",
+      "design_index": "C04",
+      "title": "网络安全法",
+      "topic": "网络和数据安全",
+      "url": "https://sdca.miit.gov.cn/zwgk/fgbz/art/2026/art_4815dd4ec11d454783b83a91502a3cc7.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "核生效版本、运营者责任、数据分类、安全管理和事件处置"
+    },
+    {
+      "source_id": "C04-2",
+      "design_index": "C04",
+      "title": "数据安全法",
+      "topic": "网络和数据安全",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_33654085364e45e2a878c70a06934414.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "核生效版本、运营者责任、数据分类、安全管理和事件处置"
+    },
+    {
+      "source_id": "C04-3",
+      "design_index": "C04",
+      "title": "网络数据安全管理条例",
+      "topic": "网络和数据安全",
+      "url": "https://app.www.gov.cn/govdata/gov/202409/30/520076/article.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "核生效版本、运营者责任、数据分类、安全管理和事件处置"
+    },
+    {
+      "source_id": "C05-1",
+      "design_index": "C05",
+      "title": "儿童个人信息网络保护规定",
+      "topic": "儿童与未成年人",
+      "url": "https://www.cac.gov.cn/2019-08/23/c_1124913903.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "不满 14 周岁信息处理、未成年人适用的网络服务与防沉迷义务"
+    },
+    {
+      "source_id": "C05-2",
+      "design_index": "C05",
+      "title": "未成年人网络保护条例",
+      "topic": "儿童与未成年人",
+      "url": "https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202310/t20231025_1087333.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "不满 14 周岁信息处理、未成年人适用的网络服务与防沉迷义务"
+    },
+    {
+      "source_id": "C06-1",
+      "design_index": "C06",
+      "title": "跟帖评论",
+      "topic": "论坛、评论、账号与内容",
+      "url": "https://www.cac.gov.cn/2022-11/16/c_1670253725725039.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "重点核跟帖规定第 2、4、5 条的适用范围、身份认证、新闻评论及处置"
+    },
+    {
+      "source_id": "C06-2",
+      "design_index": "C06",
+      "title": "论坛社区",
+      "topic": "论坛、评论、账号与内容",
+      "url": "https://www.cac.gov.cn/2017-08/25/c_1121541921.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "重点核跟帖规定第 2、4、5 条的适用范围、身份认证、新闻评论及处置"
+    },
+    {
+      "source_id": "C06-3",
+      "design_index": "C06",
+      "title": "账号管理",
+      "topic": "论坛、评论、账号与内容",
+      "url": "https://www.cac.gov.cn/2022-06/26/c_1657868775042841.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "重点核跟帖规定第 2、4、5 条的适用范围、身份认证、新闻评论及处置"
+    },
+    {
+      "source_id": "C06-4",
+      "design_index": "C06",
+      "title": "内容生态治理",
+      "topic": "论坛、评论、账号与内容",
+      "url": "https://www.cac.gov.cn/2019-12/20/c_1578375159509309.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "重点核跟帖规定第 2、4、5 条的适用范围、身份认证、新闻评论及处置"
+    },
+    {
+      "source_id": "C06-5",
+      "design_index": "C06",
+      "title": "反电信网络诈骗法",
+      "topic": "论坛、评论、账号与内容",
+      "url": "https://www.miit.gov.cn/jgsj/zfs/fl/art/2022/art_d30139b442a141f48f05775d8c0b3cee.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "重点核跟帖规定第 2、4、5 条的适用范围、身份认证、新闻评论及处置"
+    },
+    {
+      "source_id": "C07-1",
+      "design_index": "C07",
+      "title": "互联网宗教信息服务管理办法",
+      "topic": "宗教",
+      "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/cyzcyfgs/bmgz/xxtxl/art/2022/art_36c84b53178948ffba50dffaa7503cb1.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "第 2、6、10、14–22 条。单列内容服务、讲经与培训的特定条件、宗教仪式、募捐、平台责任"
+    },
+    {
+      "source_id": "C07-2",
+      "design_index": "C07",
+      "title": "宗教教职人员网络行为规范",
+      "topic": "宗教",
+      "url": "https://www.sara.gov.cn/static/content/xxgk/gfxwj/2025-09-16/1417173278783471616.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "第 2、6、10、14–22 条。单列内容服务、讲经与培训的特定条件、宗教仪式、募捐、平台责任"
+    },
+    {
+      "source_id": "C08-1",
+      "design_index": "C08",
+      "title": "网络出版服务管理规定，第 27 条",
+      "topic": "游戏与出版",
+      "url": "https://www.nppa.gov.cn/xxgk/fdzdgknr/zcfg_210/bmgz_213/202112/P020221115748304315015.pdf",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "上网出版的适用条件、国产/进口申办、作品与运营主体核对、实名及防沉迷"
+    },
+    {
+      "source_id": "C08-2",
+      "design_index": "C08",
+      "title": "国产审批",
+      "topic": "游戏与出版",
+      "url": "https://www.nppa.gov.cn/bsfw/xksx/cbfxl/wlcbfwspsx/202210/t20221013_600725.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "上网出版的适用条件、国产/进口申办、作品与运营主体核对、实名及防沉迷"
+    },
+    {
+      "source_id": "C08-3",
+      "design_index": "C08",
+      "title": "进口审批",
+      "topic": "游戏与出版",
+      "url": "https://www.nppa.gov.cn/bsfw/xksx/cbfxl/wlcbfwspsx/202210/t20221013_600723.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "上网出版的适用条件、国产/进口申办、作品与运营主体核对、实名及防沉迷"
+    },
+    {
+      "source_id": "C08-4",
+      "design_index": "C08",
+      "title": "国产审批结果",
+      "topic": "游戏与出版",
+      "url": "https://www.nppa.gov.cn/bsfw/jggs/yxspjg/gcwlyxspxx/",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "上网出版的适用条件、国产/进口申办、作品与运营主体核对、实名及防沉迷"
+    },
+    {
+      "source_id": "C08-5",
+      "design_index": "C08",
+      "title": "防沉迷通知",
+      "topic": "游戏与出版",
+      "url": "https://www.nppa.gov.cn/xxfb/tzgs/202108/t20210830_666285.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "上网出版的适用条件、国产/进口申办、作品与运营主体核对、实名及防沉迷"
+    },
+    {
+      "source_id": "C09-1",
+      "design_index": "C09",
+      "title": "电子商务法",
+      "topic": "电子商务与消费者",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_14453aa523094819aa8f1d4530ce3cc4.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "经营者角色、登记例外、公示与平台责任，网络交易、消费者权益、直播销售"
+    },
+    {
+      "source_id": "C09-2",
+      "design_index": "C09",
+      "title": "网络交易监督管理办法",
+      "topic": "电子商务与消费者",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2025/art_4b47c79b8d994a42bba4835997688faa.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "经营者角色、登记例外、公示与平台责任，网络交易、消费者权益、直播销售"
+    },
+    {
+      "source_id": "C09-3",
+      "design_index": "C09",
+      "title": "消保法实施条例",
+      "topic": "电子商务与消费者",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2024/art_0aea188276a44f0baf940ab95ee00e0a.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "经营者角色、登记例外、公示与平台责任，网络交易、消费者权益、直播销售"
+    },
+    {
+      "source_id": "C09-4",
+      "design_index": "C09",
+      "title": "网络交易平台规则",
+      "topic": "电子商务与消费者",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2026/art_85b474fc5a08494bb60ca6a280b98d7d.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "经营者角色、登记例外、公示与平台责任，网络交易、消费者权益、直播销售"
+    },
+    {
+      "source_id": "C09-5",
+      "design_index": "C09",
+      "title": "直播电商",
+      "topic": "电子商务与消费者",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2026/art_ce66ea61fcec4583b5dbd677f470088b.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "经营者角色、登记例外、公示与平台责任，网络交易、消费者权益、直播销售"
+    },
+    {
+      "source_id": "C10-1",
+      "design_index": "C10",
+      "title": "互联网广告管理办法",
+      "topic": "广告",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_d93a579afd45413e8576e4623fab348f.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "广告可识别性、适用的关闭要求、未成年人媒介的专项限制"
+    },
+    {
+      "source_id": "C11-1",
+      "design_index": "C11",
+      "title": "食品经营许可和备案",
+      "topic": "食品与餐饮",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_91a91c26ae464a2f898952d5b84f62c6.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "食品经营办法第 4、5 条及其例外。线上销售、网络餐饮各自的经营角色"
+    },
+    {
+      "source_id": "C11-2",
+      "design_index": "C11",
+      "title": "网络食品销售",
+      "topic": "食品与餐饮",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2026/art_9adba18c25a84f24a6334c4c20b61e2f.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "食品经营办法第 4、5 条及其例外。线上销售、网络餐饮各自的经营角色"
+    },
+    {
+      "source_id": "C11-3",
+      "design_index": "C11",
+      "title": "网络餐饮",
+      "topic": "食品与餐饮",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2026/art_d04d512f5ad8470eb61a652c0061dc3a.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "食品经营办法第 4、5 条及其例外。线上销售、网络餐饮各自的经营角色"
+    },
+    {
+      "source_id": "C12-1",
+      "design_index": "C12",
+      "title": "互联网新闻信息服务管理规定",
+      "topic": "新闻及微短剧",
+      "url": "https://www.cac.gov.cn/2017-05/02/c_1120902760.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "新闻服务范围和许可类型。微短剧按 2026 年 9 月 1 日起施行的正式办法区分分类、播出及标识"
+    },
+    {
+      "source_id": "C12-2",
+      "design_index": "C12",
+      "title": "微短剧发展管理办法",
+      "topic": "新闻及微短剧",
+      "url": "https://www.nrta.gov.cn/art/2026/7/31/art_113_73785.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "新闻服务范围和许可类型。微短剧按 2026 年 9 月 1 日起施行的正式办法区分分类、播出及标识"
+    },
+    {
+      "source_id": "C13-1",
+      "design_index": "C13",
+      "title": "互联网诊疗监管细则（试行）",
+      "topic": "医疗和药械",
+      "url": "https://www.nhc.gov.cn/yzygj/c100068/202203/2072f0e8988249e59d942e1b2a933916.shtml",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "互联网诊疗的机构/人员/处方，药品网络销售与平台角色，器械网络销售质量"
+    },
+    {
+      "source_id": "C13-2",
+      "design_index": "C13",
+      "title": "药品网络销售监督管理办法",
+      "topic": "医疗和药械",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_27f2fba302ab48239dfde1a5b5095156.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "互联网诊疗的机构/人员/处方，药品网络销售与平台角色，器械网络销售质量"
+    },
+    {
+      "source_id": "C13-3",
+      "design_index": "C13",
+      "title": "医疗器械网络销售质量管理规范",
+      "topic": "医疗和药械",
+      "url": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=102516",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "互联网诊疗的机构/人员/处方，药品网络销售与平台角色，器械网络销售质量"
+    },
+    {
+      "source_id": "C14-1",
+      "design_index": "C14",
+      "title": "著作权法",
+      "topic": "知识产权及人格权",
+      "url": "https://www.nsfc.gov.cn/p1/2871/2872/69475.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "作品授权、肖像及标识，区分已公布与已生效的版本"
+    },
+    {
+      "source_id": "C14-2",
+      "design_index": "C14",
+      "title": "民法典",
+      "topic": "知识产权及人格权",
+      "url": "https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "作品授权、肖像及标识，区分已公布与已生效的版本"
+    },
+    {
+      "source_id": "C14-3",
+      "design_index": "C14",
+      "title": "商标法 2019 年修正",
+      "topic": "知识产权及人格权",
+      "url": "https://www.cnipa.gov.cn/art/2019/6/25/art_104_67808.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "作品授权、肖像及标识，区分已公布与已生效的版本"
+    },
+    {
+      "source_id": "C14-4",
+      "design_index": "C14",
+      "title": "2026 年修订的施行日期",
+      "topic": "知识产权及人格权",
+      "url": "https://www.cnipa.gov.cn/art/2026/6/26/art_3685_206934.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "作品授权、肖像及标识，区分已公布与已生效的版本"
+    },
+    {
+      "source_id": "C15-1",
+      "design_index": "C15",
+      "title": "促进和规范数据跨境流动规定",
+      "topic": "跨境与联网",
+      "url": "https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "数据出境的具体触发及豁免，国际联网安全管理的适用主体与备案条件"
+    },
+    {
+      "source_id": "C15-2",
+      "design_index": "C15",
+      "title": "国家行政法规库相关办法",
+      "topic": "跨境与联网",
+      "url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=1198",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "数据出境的具体触发及豁免，国际联网安全管理的适用主体与备案条件"
+    },
+    {
+      "source_id": "C16-1",
+      "design_index": "C16",
+      "title": "教育移动应用备案",
+      "topic": "教育",
+      "url": "https://www.moe.gov.cn/srcsite/A16/s3342/201911/t20191122_409333.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "教育移动应用范围，校外培训机构和行为，另接入项目所在地正式规定"
+    },
+    {
+      "source_id": "C16-2",
+      "design_index": "C16",
+      "title": "校外培训行政处罚暂行办法",
+      "topic": "教育",
+      "url": "https://www.moe.gov.cn/jyb_xxgk/xxgk/zhengce/guizhang/202309/t20230912_1079802.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "教育移动应用范围，校外培训机构和行为，另接入项目所在地正式规定"
+    },
+    {
+      "source_id": "C17-1",
+      "design_index": "C17",
+      "title": "金融产品网络营销管理办法",
+      "topic": "金融",
+      "url": "https://www.cac.gov.cn/2026-04/24/c_1778769008779432.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "产品性质、金融机构与第三方互联网平台的边界及禁限。金融产品网络营销新规自 2026 年 9 月 30 日施行"
+    },
+    {
+      "source_id": "C17-2",
+      "design_index": "C17",
+      "title": "虚拟货币等相关风险通知",
+      "topic": "金融",
+      "url": "https://www.csrc.gov.cn/csrc/c100028/c7614318/content.shtml",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "产品性质、金融机构与第三方互联网平台的边界及禁限。金融产品网络营销新规自 2026 年 9 月 30 日施行"
+    },
+    {
+      "source_id": "C18-1",
+      "design_index": "C18",
+      "title": "生成式 AI 暂行办法",
+      "topic": "人工智能与算法",
+      "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "公众服务、算法推荐、标识、备案/登记角色、应用公示和拟人化互动分别匹配"
+    },
+    {
+      "source_id": "C18-2",
+      "design_index": "C18",
+      "title": "算法推荐规定",
+      "topic": "人工智能与算法",
+      "url": "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "公众服务、算法推荐、标识、备案/登记角色、应用公示和拟人化互动分别匹配"
+    },
+    {
+      "source_id": "C18-3",
+      "design_index": "C18",
+      "title": "生成合成内容标识",
+      "topic": "人工智能与算法",
+      "url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "公众服务、算法推荐、标识、备案/登记角色、应用公示和拟人化互动分别匹配"
+    },
+    {
+      "source_id": "C18-4",
+      "design_index": "C18",
+      "title": "网信办 2026 年 11 月 20 日公告",
+      "topic": "人工智能与算法",
+      "url": "https://www.cac.gov.cn/2026-11/20/c_1796918603542950.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "公众服务、算法推荐、标识、备案/登记角色、应用公示和拟人化互动分别匹配"
+    },
+    {
+      "source_id": "C18-5",
+      "design_index": "C18",
+      "title": "拟人化互动服务",
+      "topic": "人工智能与算法",
+      "url": "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "公众服务、算法推荐、标识、备案/登记角色、应用公示和拟人化互动分别匹配"
+    },
+    {
+      "source_id": "C19-1",
+      "design_index": "C19",
+      "title": "慈善法（全国人大常委会公报）",
+      "topic": "公益慈善",
+      "url": "https://wb.flk.npc.gov.cn/flfg/PDF/5bb54a8fc45740a480792467e67ca984.pdf",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "公募资格、互联网公开募捐渠道及平台服务，注意发起主体和善款用途"
+    },
+    {
+      "source_id": "C19-2",
+      "design_index": "C19",
+      "title": "互联网公开募捐服务平台管理办法",
+      "topic": "公益慈善",
+      "url": "https://www.cac.gov.cn/2026-04/30/c_1779276538353684.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "公募资格、互联网公开募捐渠道及平台服务，注意发起主体和善款用途"
+    },
+    {
+      "source_id": "C20-1",
+      "design_index": "C20",
+      "title": "在线旅游经营服务",
+      "topic": "旅游、地图、招聘等",
+      "url": "https://zwgk.mct.gov.cn/zfxxgkml/zcfg/bmgz/202012/t20201204_905349.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "旅行社经营/信息服务、地图服务提供者/组件使用方、招聘平台/单位自招"
+    },
+    {
+      "source_id": "C20-2",
+      "design_index": "C20",
+      "title": "地图管理条例",
+      "topic": "旅游、地图、招聘等",
+      "url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=421",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "旅行社经营/信息服务、地图服务提供者/组件使用方、招聘平台/单位自招"
+    },
+    {
+      "source_id": "C20-3",
+      "design_index": "C20",
+      "title": "网络招聘服务管理规定",
+      "topic": "旅游、地图、招聘等",
+      "url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229518511385731.pdf",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "旅行社经营/信息服务、地图服务提供者/组件使用方、招聘平台/单位自招"
+    },
+    {
+      "source_id": "C20-4",
+      "design_index": "C20",
+      "title": "招聘平台 2026 年联合通知说明",
+      "topic": "旅游、地图、招聘等",
+      "url": "https://chinajob.mohrss.gov.cn/h5/c/2026-01-29/482043.shtml",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "旅行社经营/信息服务、地图服务提供者/组件使用方、招聘平台/单位自招"
+    },
+    {
+      "source_id": "C21-1",
+      "design_index": "C21",
+      "title": "政务移动应用规范化管理",
+      "topic": "政务、交通与彩票等",
+      "url": "https://www.cac.gov.cn/2026-01/28/c_1771330044357878.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "细分行业入口。运输、快递、彩票经营等按实际业务匹配专门规范和当地要求"
+    },
+    {
+      "source_id": "C21-2",
+      "design_index": "C21",
+      "title": "网约车经营",
+      "topic": "政务、交通与彩票等",
+      "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/cyzcyfgs/bmgz/xxtxl/art/2024/art_ca673470d461469d9cdaf8fcbf986ccc.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "细分行业入口。运输、快递、彩票经营等按实际业务匹配专门规范和当地要求"
+    },
+    {
+      "source_id": "C21-3",
+      "design_index": "C21",
+      "title": "快递暂行条例",
+      "topic": "政务、交通与彩票等",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_ccea5d29862840979d0ff2304edabbb2.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "细分行业入口。运输、快递、彩票经营等按实际业务匹配专门规范和当地要求"
+    },
+    {
+      "source_id": "C21-4",
+      "design_index": "C21",
+      "title": "彩票管理条例",
+      "topic": "政务、交通与彩票等",
+      "url": "https://jdjc.mof.gov.cn/fgzd/202201/t20220124_3784256.htm",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "细分行业入口。运输、快递、彩票经营等按实际业务匹配专门规范和当地要求"
+    },
+    {
+      "source_id": "C22-1",
+      "design_index": "C22",
+      "title": "四部门正式文件（工信部）",
+      "topic": "必要个人信息范围",
+      "url": "https://www.miit.gov.cn/jgsj/xgj/gzdt/art/2021/art_4e535277ab4343ee9010dbbaf90aab64.html",
+      "status": "content_read",
+      "rule_review_status": "pending",
+      "notes": "国信办秘字〔2021〕14号。第二条覆盖小程序，第四条涉及拒绝非必要信息后的基本服务，第五条第（六）项列网上购物基本功能和必要信息。与 C03 个人信息保护法第十六条关联"
+    },
+    {
+      "source_id": "W01-1",
+      "design_index": "W01",
+      "title": "平台运营规范",
+      "topic": "平台条款、运营、审核",
+      "url": "https://developers.weixin.qq.com/miniprogram/product/",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "原稿入口，本次未完整复核当前正文。维护者按生效版本分别归档服务条款、运营规范、常见拒绝情形及引用的专项。常见情形无法穷尽实审理由"
+    },
+    {
+      "source_id": "W01-2",
+      "design_index": "W01",
+      "title": "常见拒绝情形",
+      "topic": "平台条款、运营、审核",
+      "url": "https://developers.weixin.qq.com/miniprogram/product/reject.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "原稿入口，本次未完整复核当前正文。维护者按生效版本分别归档服务条款、运营规范、常见拒绝情形及引用的专项。常见情形无法穷尽实审理由"
+    },
+    {
+      "source_id": "W02-1",
+      "design_index": "W02",
+      "title": "小程序开放的服务类目",
+      "topic": "开放服务类目",
+      "url": "https://developers.weixin.qq.com/miniprogram/product/material/",
+      "status": "content_read",
+      "rule_review_status": "pending",
+      "notes": "已定位公开目录入口，本次未取得按主体、形态完整的现行全表。开发时导入有范围、时间及完整性记录的官方表，保存资质组合及行内备注"
+    },
+    {
+      "source_id": "W03-1",
+      "design_index": "W03",
+      "title": "隐私授权",
+      "topic": "隐私与技术能力",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/user-privacy/PrivacyAuthorize",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "原稿定位的指南，待逐接口、基础库版本和例外复核。实际后台隐私指引与公文各自采证"
+    },
+    {
+      "source_id": "W03-2",
+      "design_index": "W03",
+      "title": "网络能力",
+      "topic": "隐私与技术能力",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "原稿定位的指南，待逐接口、基础库版本和例外复核。实际后台隐私指引与公文各自采证"
+    },
+    {
+      "source_id": "W03-3",
+      "design_index": "W03",
+      "title": "web-view",
+      "topic": "隐私与技术能力",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/component/web-view.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "原稿定位的指南，待逐接口、基础库版本和例外复核。实际后台隐私指引与公文各自采证"
+    },
+    {
+      "source_id": "W04-1",
+      "design_index": "W04",
+      "title": "小程序支付开发指引",
+      "topic": "交易与订单",
+      "url": "https://pay.wechatpay.cn/doc/v3/merchant/4012791911",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "已取得微信支付官方专项资料，能支持支付流程、确认订单状态及特定交易场景下发货信息管理的检查。适用的商户、账号能力及更具体平台条款仍须分别核对"
+    },
+    {
+      "source_id": "W04-2",
+      "design_index": "W04",
+      "title": "小程序调起支付的交易类说明",
+      "topic": "交易与订单",
+      "url": "https://pay.wechatpay.cn/doc/v3/merchant/4012791898",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "已取得微信支付官方专项资料，能支持支付流程、确认订单状态及特定交易场景下发货信息管理的检查。适用的商户、账号能力及更具体平台条款仍须分别核对"
+    },
+    {
+      "source_id": "W04-3",
+      "design_index": "W04",
+      "title": "支付产品介绍",
+      "topic": "交易与订单",
+      "url": "https://pay.wechatpay.cn/doc/v3/merchant/4012791894",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "已取得微信支付官方专项资料，能支持支付流程、确认订单状态及特定交易场景下发货信息管理的检查。适用的商户、账号能力及更具体平台条款仍须分别核对"
+    },
+    {
+      "source_id": "W04-4",
+      "design_index": "W04",
+      "title": "小程序资金管控",
+      "topic": "交易与订单",
+      "url": "https://pay.wechatpay.cn/doc/v3/institution/4019778929",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "已取得微信支付官方专项资料，能支持支付流程、确认订单状态及特定交易场景下发货信息管理的检查。适用的商户、账号能力及更具体平台条款仍须分别核对"
+    },
+    {
+      "source_id": "W05-1",
+      "design_index": "W05",
+      "title": "企业和个体户指引",
+      "topic": "普通小程序虚拟支付",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "原稿区分企业/个体户和个人的官方入口。本次未取得完整现行正文。按终端、主体、商品与能力校核后方可启用，不从历史 iOS 说明继承结论"
+    },
+    {
+      "source_id": "W05-2",
+      "design_index": "W05",
+      "title": "个人指引",
+      "topic": "普通小程序虚拟支付",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment/person.html",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "原稿区分企业/个体户和个人的官方入口。本次未取得完整现行正文。按终端、主体、商品与能力校核后方可启用，不从历史 iOS 说明继承结论"
+    },
+    {
+      "source_id": "W06-1",
+      "design_index": "W06",
+      "title": "微信小游戏开放文档",
+      "topic": "小游戏",
+      "url": "https://developers.weixin.qq.com/minigame/dev/guide/",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "单独的产品入口。需从现行游戏规则、运营公告和后台提审表提取准入、内容、变现及技术约束，本次未完成逐条平台核验"
+    },
+    {
+      "source_id": "W07-1",
+      "design_index": "W07",
+      "title": "微信公众平台",
+      "topic": "账号后台",
+      "url": "https://mp.weixin.qq.com/",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "目标 AppID 的备案、完整可见类目与审核状态、隐私、能力、版本、站内信或驳回决定须由管理员提供，适用范围限本账号。本次无账号材料"
+    },
+    {
+      "source_id": "W08-1",
+      "design_index": "W08",
+      "title": "微信广告流量主资料",
+      "topic": "小程序广告",
+      "url": "https://training.tencentads.com/uploads/202406/r7MJ9qKg_S05TAn.pdf",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "已找到微信广告官方培训资料，适合作为广告能力与查询账号资格的线索。具体门槛、广告审核及当前政策须结合最新文件和后台复核"
+    },
+    {
+      "source_id": "W09-1",
+      "design_index": "W09",
+      "title": "微信开放平台文档",
+      "topic": "第三方代开发",
+      "url": "https://developers.weixin.qq.com/doc/oplatform/",
+      "status": "not_fetched",
+      "rule_review_status": "pending",
+      "notes": "官方服务商能力须逐接口核对授权和返回范围。尚未接入时使用授权客户分别提供的后台快照"
+    }
+  ]
+}

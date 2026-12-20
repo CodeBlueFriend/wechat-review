@@ -1,0 +1,29 @@
+{
+  "schema_version": "0.1",
+  "example_only": true,
+  "appid": null,
+  "subject_type": "unknown",
+  "service_categories": [],
+  "terminals": [
+    "unknown"
+  ],
+  "features": {
+    "personal_information": "unknown",
+    "location": "unknown",
+    "network": "unknown",
+    "webview": "unknown",
+    "payments": "unknown",
+    "recurring_charge": "unknown",
+    "ugc": "unknown",
+    "ads": "unknown",
+    "ai": "unknown"
+  },
+  "audience": {
+    "child_directed": "unknown",
+    "child_access": "unknown",
+    "processes_under14_data": "unknown"
+  },
+  "artifact_path": null,
+  "backend_snapshot_paths": [],
+  "notes": "示例模板，不代表用户已有应用。未知字段需填写或保留 unknown，不得默认为 no。"
+}

@@ -1,0 +1,339 @@
+{
+  "schema_version": "1.3",
+  "design": "V1.3 T01–T55",
+  "all_acceptance_complete": false,
+  "real_account_acceptance": false,
+  "usability_participants": 0,
+  "cases": [
+    {
+      "id": "T01",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts; tests/cli.test.ts",
+      "remaining": "空输入、源码无产物、无效参数已测；多产物交互消歧待补"
+    },
+    {
+      "id": "T02",
+      "status": "fixture_covered",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "模拟纯工具就绪路径；真实账号、目录与资料待验证"
+    },
+    {
+      "id": "T03",
+      "status": "fixture_covered",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "实际 game.json 夹具和出版/实名证据路径；平台真实承担范围待验证"
+    },
+    {
+      "id": "T04",
+      "status": "fixture_covered",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "无内购不豁免游戏义务；未使用真实出版结果"
+    },
+    {
+      "id": "T05",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "私密与公开适用性分支已测；新闻先审后发独立卡待补"
+    },
+    {
+      "id": "T06",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "社交治理缺证例已测；图文音频多入口真机样本待补"
+    },
+    {
+      "id": "T07",
+      "status": "fixture_covered",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "关键词不制造宗教义务；建筑导览完整范围真实证据待补"
+    },
+    {
+      "id": "T08",
+      "status": "fixture_covered",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "许可有效、正式否定、材料缺失三分支；国内规则仍是待评审模板"
+    },
+    {
+      "id": "T09",
+      "status": "fixture_covered",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "许可与募捐独立；合法慈善细分包待补"
+    },
+    {
+      "id": "T10",
+      "status": "not_implemented",
+      "automated_evidence": "",
+      "remaining": "食品、自营与平台角色及许可例外的正式规则包待实施"
+    },
+    {
+      "id": "T11",
+      "status": "not_implemented",
+      "automated_evidence": "",
+      "remaining": "普通/虚拟支付、终端与商品组合、服务端查单专项尚未实现"
+    },
+    {
+      "id": "T12",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "混合商城与公开评论规则并集；普通程序内嵌游戏专项待补"
+    },
+    {
+      "id": "T13",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts; tests/maintenance.test.ts",
+      "remaining": "逐叶候选台账、未知分母、合并单元格已测；改名拆分合并历史链待补"
+    },
+    {
+      "id": "T14",
+      "status": "automated_partial",
+      "automated_evidence": "tests/updater.test.ts",
+      "remaining": "假200、登录、验证码、空响应、缩短、样式变化已测；PDF页数/迁移链报告待补"
+    },
+    {
+      "id": "T15",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "来源有效期边界已测；过渡条件和具体历史法规前后样本待补"
+    },
+    {
+      "id": "T16",
+      "status": "automated_partial",
+      "automated_evidence": "tests/updater.test.ts",
+      "remaining": "互斥、失败保留旧快照与候选去重已测；调度停机自动补跑待补"
+    },
+    {
+      "id": "T17",
+      "status": "fixture_covered",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "阻断与未知并存，按域独立计算"
+    },
+    {
+      "id": "T18",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "国内否定与微信获批独立；真实撤销决定待补"
+    },
+    {
+      "id": "T19",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "关键词、静态调用、开发诊断不制造违规；动态API/SDK运行矩阵待补"
+    },
+    {
+      "id": "T20",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "备案阶段与网站备案不替代已测；真实编号展示待补"
+    },
+    {
+      "id": "T21",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "账号、日期、构建、冲突、核验人校验已测；不同证照类型的细分校验待补"
+    },
+    {
+      "id": "T22",
+      "status": "fixture_covered",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "all/any/not/eq/in/exists三值组合；现实资质组合审定待补"
+    },
+    {
+      "id": "T23",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "跨地区与未映射业务保持未知；境外和代运营正式包待补"
+    },
+    {
+      "id": "T24",
+      "status": "automated_partial",
+      "automated_evidence": "tests/updater.test.ts; tests/engine.test.ts",
+      "remaining": "旧画像迁移、缺目录、来源失鲜与锁摘要；完整历史重放矩阵待补"
+    },
+    {
+      "id": "T25",
+      "status": "not_implemented",
+      "automated_evidence": "",
+      "remaining": "驳回仅留引用与摘要；个案条款关联及实审回归待实现"
+    },
+    {
+      "id": "T26",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "AST、文件限制、符号链接、诊断隔离；重复JSON键与复杂H5路径待补"
+    },
+    {
+      "id": "T27",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts; tests/maintenance.test.ts",
+      "remaining": "依赖来源局部传播、未决变更持续待核；多项目全局索引待补"
+    },
+    {
+      "id": "T28",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts; tests/cli.test.ts",
+      "remaining": "统一JSON/HTML/SARIF/任务与退出码；宿主Hook集成待补"
+    },
+    {
+      "id": "T29",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "空输入和源码无产物不能就绪；纯产物与想法图形入口待完善"
+    },
+    {
+      "id": "T30",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "只有产物时不伪造源定位；可信source map/调用链尚未实现"
+    },
+    {
+      "id": "T31",
+      "status": "not_implemented",
+      "automated_evidence": "",
+      "remaining": "尚未提供自动diff；不会导出不可信的单一补丁"
+    },
+    {
+      "id": "T32",
+      "status": "automated_partial",
+      "automated_evidence": "",
+      "remaining": "JS/TS后端只登记文件和直接API调用；部署绑定及后端语义检测待实施"
+    },
+    {
+      "id": "T33",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "确认、待核、账号补证的行动分类已测；行业业务处置方案待扩展"
+    },
+    {
+      "id": "T34",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "同义务多证据只计一次；跨义务根因合并待实现"
+    },
+    {
+      "id": "T35",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "证据账号不匹配拒用；驳回具体语义和材料格式待实现"
+    },
+    {
+      "id": "T36",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "稳定fingerprint、失证不算修好、变化状态已测；多次复发链路待补"
+    },
+    {
+      "id": "T37",
+      "status": "fixture_covered",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "局部复查不可就绪；不同账号/阶段不继承"
+    },
+    {
+      "id": "T38",
+      "status": "automated_partial",
+      "automated_evidence": "scripts/check-ui.mjs",
+      "remaining": "断网、窄屏、角色、手动文本、导出及键盘已自动测；真实辅助技术试用待补"
+    },
+    {
+      "id": "T39",
+      "status": "fixture_covered",
+      "automated_evidence": "tests/engine.test.ts; scripts/check-ui.mjs",
+      "remaining": "商城三轮符合设计；全部是虚构账号和运行资料"
+    },
+    {
+      "id": "T40",
+      "status": "automated_partial",
+      "automated_evidence": "scripts/check-ui.mjs; tests/cli.test.ts",
+      "remaining": "启动器、示例、旧报告和错误提示已测；取消后保留本轮部分结果及5人试用待补"
+    },
+    {
+      "id": "T41",
+      "status": "fixture_covered",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "普通工程诊断不改变两域、总体、计数、退出码或任务"
+    },
+    {
+      "id": "T42",
+      "status": "fixture_covered",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "静态线索、已证实非强制、已证实强制三分支；微信侧不复制国内失败"
+    },
+    {
+      "id": "T43",
+      "status": "not_implemented",
+      "automated_evidence": "",
+      "remaining": "个人权利多渠道履行和技术故障阻碍义务取证的专项规则待补"
+    },
+    {
+      "id": "T44",
+      "status": "fixture_covered",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "多角色、多证据单事项；微信补证单独影响"
+    },
+    {
+      "id": "T45",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts; tests/maintenance.test.ts",
+      "remaining": "历史只读、当前纠错不算业务修复；旧技术ID逐项重评映射待扩展"
+    },
+    {
+      "id": "T46",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "阶段与预判模式已分开；指定账号正式驳回的执行器待补"
+    },
+    {
+      "id": "T47",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "原生/小游戏一次确定性工作流；Skill行为需真实使用观察"
+    },
+    {
+      "id": "T48",
+      "status": "fixture_covered",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "错误草案退回、修订和正式1阻断1待核均保留"
+    },
+    {
+      "id": "T49",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "独立核验器从原件纠正伪通过、拒绝旧输入；没有人员身份认证服务"
+    },
+    {
+      "id": "T50",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "复核按规则及画像应审清单取并集；运行时入口自动发现仍有限"
+    },
+    {
+      "id": "T51",
+      "status": "automated_partial",
+      "automated_evidence": "tests/maintenance.test.ts",
+      "remaining": "单项异议不改写旧轮；规则实质分歧人工作业/重复退回合并待扩展"
+    },
+    {
+      "id": "T52",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts; tests/maintenance.test.ts",
+      "remaining": "单输入幂等、互斥、原子记录/指针、迟到旧轮隔离；跨进程故障注入待扩展"
+    },
+    {
+      "id": "T53",
+      "status": "fixture_covered",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "整改、补证、无需行动由已签发结论生成；可选优化模板待扩展"
+    },
+    {
+      "id": "T54",
+      "status": "automated_partial",
+      "automated_evidence": "tests/engine.test.ts",
+      "remaining": "方案失败与恢复不改变决定；持久工作进度UI待补"
+    },
+    {
+      "id": "T55",
+      "status": "automated_partial",
+      "automated_evidence": "tests/maintenance.test.ts; scripts/check-ui.mjs",
+      "remaining": "旧版只读、复制、快照、差异已测；真实多角色打印交接待试用"
+    }
+  ]
+}

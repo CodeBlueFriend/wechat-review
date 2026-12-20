@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.3",
+  "name": "待审项目",
+  "appid": null,
+  "kind": "unknown",
+  "stage": "submit",
+  "subject": "unknown",
+  "regions": [
+    "CN"
+  ],
+  "facts": {
+    "service.mainland": true,
+    "service.wechat": true,
+    "business.commerce": "unknown",
+    "business.game": "unknown",
+    "business.public_comments": "unknown",
+    "business.religious_information": "unknown",
+    "commerce.manual_address": "unknown",
+    "business.inventory_complete": "unknown"
+  }
+}

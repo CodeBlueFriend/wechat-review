@@ -1,0 +1,54 @@
+{
+  "name": "wechat-review",
+  "version": "1.3.2",
+  "private": true,
+  "type": "module",
+  "description": "微信小程序本地只读合规审查器",
+  "bin": {
+    "wx-review": "bin/wx-review.mjs"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsx --test tests/*.test.ts",
+    "demo": "node bin/wx-review.mjs demo --out demo-out",
+    "start": "node bin/wx-review.mjs launcher",
+    "check": "tsc --noEmit",
+    "test:ui": "node scripts/check-ui.mjs",
+    "install:skill": "node scripts/install-skill.mjs",
+    "prepack": "npm run build",
+    "dev": "tsx packages/cli/index.ts launcher",
+    "test:design": "node scripts/check-redesign.mjs",
+    "test:package": "npm run build && node scripts/check-package.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "tsx": "^4.20.6",
+    "playwright": "^1.56.1"
+  },
+  "files": [
+    "dist/packages",
+    "dist/apps",
+    "bin",
+    "apps/launcher/style.css",
+    "apps/launcher/client.js",
+    "schemas",
+    "policy",
+    "templates",
+    "evals/policy.fixture.json",
+    "skills",
+    "capabilities.json",
+    "README.md",
+    "docs/交付说明.md",
+    "evals/projects",
+    "docs/design",
+    "scripts/install-skill.mjs",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  }
+}

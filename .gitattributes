@@ -1,0 +1,3 @@
+# 规则原文快照按原始字节核验摘要，不转换行尾或清理原始空白。
+policy/sources/*.md -text -whitespace
+policy/sources/*.html -text -whitespace

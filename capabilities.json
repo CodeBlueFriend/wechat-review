@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.3",
+  "engine": "1.3.2",
+  "capabilities": [
+    {
+      "kind": "miniprogram",
+      "input": "native JS/TS + artifact",
+      "adapter": "wechat-native/1.3",
+      "status": "partial",
+      "checks": [
+        "目标识别",
+        "文件清单及 SHA-256",
+        "静态 API 调用位置",
+        "独立规则求值与证据复核"
+      ],
+      "limits": [
+        "不推断动态调用执行结果",
+        "无 source map 校验",
+        "不自动测试真机"
+      ]
+    },
+    {
+      "kind": "minigame",
+      "input": "game.json + JS/TS artifact",
+      "adapter": "wechat-game/1.3",
+      "status": "partial",
+      "checks": [
+        "游戏入口识别",
+        "游戏专项证据包"
+      ],
+      "limits": [
+        "不执行游戏或引擎导出脚本"
+      ]
+    },
+    {
+      "kind": "framework",
+      "input": "Taro TSX / uni-app Vue",
+      "adapter": "framework/partial",
+      "status": "partial",
+      "checks": [
+        "TSX 直接 API 调用",
+        "Vue 文件范围登记"
+      ],
+      "limits": [
+        "Vue SFC 语义及跨函数调用链尚未实现"
+      ]
+    },
+    {
+      "kind": "backend",
+      "input": "JS/TS",
+      "adapter": "node-backend/1.3-partial",
+      "status": "partial",
+      "checks": [
+        "可读文件与直接调用点"
+      ],
+      "limits": [
+        "不证明部署一致性、验签、幂等或真实处理行为"
+      ]
+    },
+    {
+      "kind": "other",
+      "input": "Godot/Unity/Cocos/插件/H5/WASM",
+      "adapter": "manual-evidence",
+      "status": "planned",
+      "checks": [
+        "业务画像与手动证据导入"
+      ],
+      "limits": [
+        "技术适配器尚未实现"
+      ]
+    }
+  ],
+  "full_category_acceptance": "incomplete",
+  "official_category_denominator": null,
+  "official_mapped_leaves": 0,
+  "official_imported_candidates": 536,
+  "catalog_extraction": "HTML 合并单元格结构抽取；536 行候选，2 行结构警告，全部待审定"
+}
