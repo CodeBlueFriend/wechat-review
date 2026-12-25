@@ -9,6 +9,7 @@ import {fixtureBundle,fixtureProfile} from '../packages/cli/demo.js';
 import {review} from '../packages/core/workflow.js';
 import {scan} from '../packages/cli/service.js';
 import {atomic,hash} from '../packages/core/util.js';
+import {html} from '../packages/reporters/index.js';
 
 const temp=()=>mkdtemp(path.join(os.tmpdir(),'wx-workspace-'));
 async function example(){
@@ -16,6 +17,22 @@ async function example(){
  // 此测试只验证本机任务账本，不把模拟来源用于真实合规求值。
  return {...r,fixture:false};
 }
+test('导入报告的统计与覆盖字段必须是正确类型，HTML 生成同样拒绝异常字段',async()=>{
+ const dir=await temp();try {
+  const r=await example();const file=path.join(dir,'report.json');
+  for(const mutate of [
+   (value:any)=>{value.counts.blocked='<img src=x onerror=alert(1)>';},
+   (value:any)=>{value.policy.coverage.reviewed='not-a-number';},
+   (value:any)=>{value.delta=[null];},
+   (value:any)=>{value.target.stage={unexpected:true};},
+   (value:any)=>{value.source_health=[null];},
+  ]){
+   const bad=structuredClone(r);mutate(bad);await atomic(file,bad);
+   await assert.rejects(openReport(file),/校验失败/);
+   assert.throws(()=>html([bad]),/校验失败/);
+  }
+ } finally {await rm(dir,{recursive:true,force:true});}
+});
 test('材料预检查区分硬输入错误、可初检的缺证和想法输入',async()=>{
  const bad=await prepare({root:'/not/a/project',stage:'submit'});
  assert.equal(bad.errors[0].field,'root');assert.ok(bad.warnings.length);

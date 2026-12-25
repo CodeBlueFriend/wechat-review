@@ -4,6 +4,7 @@ import {validateInput} from '../core/validation.js';
 function asset(name:string){for(const prefix of ['../../apps/launcher/','../../../apps/launcher/']){try{return readFileSync(fileURLToPath(new URL(prefix+name,import.meta.url)),'utf8');}catch{}}throw new Error('缺少本地界面资源 '+name);}
 export function html(reports:Report[],launcher?:{token:string;version?:string}):string {
  if(reports.some(r=>r.schema_version!=='1.3'))return legacyHTML(reports[0]);
+ for(const report of reports)validateInput('report',report);
  const payload=JSON.stringify({reports,launcher}).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>微审 · 微信发布合规工作台</title><style>'+asset('vendor/radix-colors.css')+'\n'+asset('style.css')+'</style></head><body><div id="app"></div><script id="review-data" type="application/json">'+payload+'</script><script>'+asset('workflow.js')+'\n'+asset('client.js')+'</script></body></html>';
 }
