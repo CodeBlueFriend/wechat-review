@@ -64,6 +64,11 @@ try {
  await page.getByRole('searchbox',{name:'搜索历史记录',exact:true}).fill('青禾');
  assert.equal(await page.locator('.history-record').count(),3);
  checks.push('历史搜索区分真实记录与三轮虚构示例');
+ await page.getByRole('button',{name:/账号补证复查/}).click();
+ const qualification=page.getByRole('row').filter({hasText:'I-WX-QUALIFICATION-001'});
+ assert.match(await qualification.innerText(),/补证已核验/);
+ assert.match(await qualification.innerText(),/不记为代码修复/);
+ checks.push('本地工作台的补证复查显示已核验，与代码整改完成分开');
  const imported=await page.evaluate(()=>structuredClone(reports.find(r=>r.fixture)));
  imported.run_id='IMPORTED-WORKFLOW-TEST';imported.target.name='外部报告（自动化测试夹具）';
  const importedFile=path.join(state,'external-report.json');await writeFile(importedFile,JSON.stringify(imported));

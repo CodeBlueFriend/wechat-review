@@ -14,9 +14,12 @@ export function compare(previous:any,current:Report):Delta[]{
  for(const item of current.items){const old=previous.items.find((x:any)=>x.fingerprint===item.fingerprint);let status='无变化';let reason='同一义务的新一轮复核';
  if(!old){status=item.result==='fail'?'新发现':'新增核验';}
  else if(old.result==='fail'&&item.result==='pass'){status='已验证解决';reason='本轮有效证据及独立复核支持通过';}
+ else if((old.result==='unknown'||old.result==='error')&&item.result==='pass'){status='补证已核验';reason='本轮补充证据及独立复核支持本项义务已满足；不记为代码修复';}
  else if(old.result==='fail'&&item.result==='not_applicable'){status='已核实不再适用';reason='业务适用范围发生变化；不记为代码修复';}
+ else if((old.result==='unknown'||old.result==='error')&&item.result==='not_applicable'){status='已核实不再适用';reason='本轮补充适用性证据经独立复核，支持排除本项义务；不记为代码修复';}
  else if(old.result!=='fail'&&item.result==='fail'){status='再次出现';}
  else if(item.result==='unknown'){status='无法验证';reason='材料缺失、失效、来源变化或必需事实仍未明确';}
+ else if(item.result==='error'){status='无法验证';reason='本轮核验发生错误，不能确认义务已满足或原问题已解决';}
  else if(item.result==='fail'){status='仍存在';}
  if(old&&old.rule_revision!==item.rule_revision)reason='规则版本变化；'+reason;
  changes.push({item_id:item.id,status,reason});}
