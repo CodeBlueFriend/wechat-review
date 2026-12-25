@@ -1,6 +1,6 @@
 {
   "name": "wechat-review",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "private": true,
   "type": "module",
   "description": "微信小程序本地只读合规审查器",
