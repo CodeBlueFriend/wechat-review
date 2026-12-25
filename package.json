@@ -1,6 +1,6 @@
 {
   "name": "wechat-review",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
   "description": "微信小程序本地只读合规审查器",
@@ -18,16 +18,19 @@
     "prepack": "npm run build",
     "dev": "tsx packages/cli/index.ts launcher",
     "test:design": "node scripts/check-redesign.mjs",
-    "test:package": "npm run build && node scripts/check-package.mjs"
+    "test:package": "npm run build && node scripts/check-package.mjs",
+    "design:sync": "node scripts/sync-design-assets.mjs",
+    "test:workflows": "node scripts/check-workflows.mjs"
   },
   "dependencies": {
     "ajv": "^8.17.1",
     "typescript": "^5.9.3"
   },
   "devDependencies": {
+    "@radix-ui/colors": "3.0.0",
     "@types/node": "^24.10.0",
-    "tsx": "^4.20.6",
-    "playwright": "^1.56.1"
+    "playwright": "^1.56.1",
+    "tsx": "^4.20.6"
   },
   "files": [
     "dist/packages",
@@ -46,7 +49,10 @@
     "evals/projects",
     "docs/design",
     "scripts/install-skill.mjs",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "apps/launcher/workflow.js",
+    "apps/launcher/vendor",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "engines": {
     "node": ">=24"

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.3",
-  "engine": "1.3.2",
+  "engine": "1.4.0",
   "capabilities": [
     {
       "kind": "miniprogram",
@@ -74,5 +74,14 @@
   "official_category_denominator": null,
   "official_mapped_leaves": 0,
   "official_imported_candidates": 536,
-  "catalog_extraction": "HTML 合并单元格结构抽取；536 行候选，2 行结构警告，全部待审定"
+  "catalog_extraction": "HTML 合并单元格结构抽取；536 行候选，2 行结构警告，全部待审定",
+  "workspace": {
+    "history": "restores_latest_100_valid_local_runs",
+    "task_progress": "local_ledger_separate_from_decisions",
+    "preflight": "filesystem_and_json_validation",
+    "idea_description": "record_only_no_semantic_classification",
+    "report_import": "read_only_current_schema",
+    "maintenance": "local_baseline_status_no_automatic_online_update",
+    "model_assistance": "planned"
+  }
 }
