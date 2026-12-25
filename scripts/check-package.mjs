@@ -12,7 +12,7 @@ try {
  const pkg=JSON.parse(await readFile(path.join(root,'package.json'),'utf8'));
  const [packed]=JSON.parse(execFileSync(npm,['pack','--ignore-scripts','--json','--pack-destination',temporary],{cwd:root,encoding:'utf8'}));
  const files=new Set(packed.files.map(file=>file.path));
- for(const file of ['bin/wx-review.mjs','scripts/install-skill.mjs','skills/wechat-review/SKILL.md','schemas/contracts.json','policy/baseline.json'])assert.ok(files.has(file),`安装包缺少 ${file}`);
+ for(const file of ['bin/wx-review.mjs','scripts/install-skill.mjs','skills/wechat-review/SKILL.md','schemas/contracts.json','policy/baseline.json','apps/launcher/workflow.js','apps/launcher/vendor/radix-colors.css','THIRD_PARTY_NOTICES.md'])assert.ok(files.has(file),`安装包缺少 ${file}`);
  assert.ok(![...files].some(file=>/^(?:test-results|demo-out|\.review-state|node_modules)\//.test(file)));
  execFileSync('tar',['-xzf',path.join(temporary,packed.filename),'-C',temporary]);
  const unpacked=path.join(temporary,'package');
@@ -25,5 +25,10 @@ try {
  assert.match(await readFile(path.join(skill,'SKILL.md'),'utf8'),/wechat-review/);
  const doctor=JSON.parse(execFileSync(process.execPath,['bin/wx-review.mjs','doctor','--state',path.join(temporary,'state')],{cwd:unpacked,encoding:'utf8'}));
  assert.equal(doctor.engine,pkg.version);
+ execFileSync(process.execPath,['bin/wx-review.mjs','demo','--out',path.join(temporary,'demo')],{cwd:unpacked,encoding:'utf8'});
+ const page=await readFile(path.join(temporary,'demo/report.html'),'utf8');
+ assert.ok(page.includes('行动队列')&&page.includes('--jade-11'));
+ assert.ok(page.includes('Copyright (c) 2021 Radix')&&page.includes('Permission is hereby granted'));
+ assert.ok(!/<script[^>]+src=/.test(page));
  console.log(`安装包验证通过：wechat-review ${version}，CLI、doctor、Skill 安装及归档内容均可用。`);
 } finally {await rm(temporary,{recursive:true,force:true});}

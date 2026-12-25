@@ -1,0 +1,11 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const vendor=path.join(root,'apps/launcher/vendor');await mkdir(vendor,{recursive:true});
+const source=path.join(root,'node_modules/@radix-ui/colors');
+const license=await readFile(path.join(source,'LICENSE'),'utf8');
+const palette=await Promise.all(['sage','jade','amber','red','blue'].map(name=>readFile(path.join(source,name+'.css'),'utf8')));
+await writeFile(path.join(vendor,'radix-colors.css'),'/* Radix Colors 3.0.0\n'+license+'*/\n'+palette.join('\n'));
+await writeFile(path.join(root,'THIRD_PARTY_NOTICES.md'),'# 第三方组件说明\n\n本界面使用 Radix Colors 3.0.0 的 sage、jade、amber、red、blue 浅色色阶，静态文件随程序附带，可离线使用。来源：https://github.com/radix-ui/colors 。\n\n以下为原许可全文。\n\n```text\n'+license+'```\n');
+console.log('Radix 色阶与许可证已同步到本地资源。');

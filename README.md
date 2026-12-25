@@ -72,11 +72,22 @@ npm run check
 npm test
 npm run test:ui
 npm run test:package
+npm run test:workflows
 ```
 
 `test:ui` 需要本机 Chrome；先运行 `npm run demo`。测试截图在 `test-results/`。Skill 安装说明和约束在 `skills/wechat-review/SKILL.md`；安装不会自动修改 shell 配置。
 
 [能力及盲区](capabilities.json) · [数据契约](schemas/contracts.json) · [验收追踪](evals/acceptance.json) · [旧版设计原件](docs/wechat-compliance/设计说明.md)
+
+## 1.4 工作流工作台
+
+工作台新增完整流程轨道、行动队列、材料预检查、JSON 文件选择、模板下载、真实历史恢复和只读报告导入。无报告时也能查看本地规则维护状态。立项阶段可以只填写业务想法，命令行为：
+
+```sh
+node bin/wx-review.mjs scan --stage idea --description '说明目标用户、服务内容、收费方式和待确认事项' --out review-out
+```
+
+行动队列的“处理中、等待材料、待重新核验”单独保存，不改变原正式结论；新一轮审查才会验证整改。真实历史、虚构示例和导入报告分别标识。Radix Colors 色阶已随包附带，所有页面和离线报告无需 CDN。完整流程、设计来源与后续模型辅助层见 [1.4 流程优化](docs/design/流程优化-1.4.md)。
 
 ## 1.3.2 维护更新
 
