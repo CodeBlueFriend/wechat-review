@@ -26,4 +26,4 @@ export function compare(previous:any,current:Report):Delta[]{
  for(const old of previous.items)if(!current.items.some(x=>x.fingerprint===old.fingerprint))changes.push({item_id:old.id,status:'无法验证',reason:'本轮未覆盖旧义务，文件或检测器消失不证明问题已修复'});
  return changes;
 }
-export function handoff(report:Report,filter:{issue?:string;role?:string}={}):string{if(report.schema_version!=='1.3')return '历史报告：无本版复核记录。请保留原件并重新运行当前版本 gate 后导出行动任务。';return [`# ${report.target.name} · ${report.fixture?'虚构示例':'本地审查'}`,`正式决定 ${report.decision.id} · 全项目 ${report.gate}`, ...report.actions.filter(a=>(!filter.issue||a.item_refs.includes(filter.issue)||a.id===filter.issue)&&(!filter.role||a.owner_roles.includes(filter.role))).filter(a=>a.plan_kind!=='no_action').map(a=>'\n## '+a.title+'\n\n'+a.codex_task),...report.gaps.map(g=>'\n待补范围：'+g.reason+'\n'+g.steps)].join('\n\n');}
+export {formatHandoff as handoff} from './handoff.mjs';

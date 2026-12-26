@@ -1,6 +1,6 @@
 {
   "schema_version": "1.3",
-  "engine": "1.4.2",
+  "engine": "1.4.3",
   "capabilities": [
     {
       "kind": "miniprogram",
