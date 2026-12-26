@@ -4,6 +4,7 @@ import {mkdtemp,mkdir,readFile,rm,writeFile} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {assertHandoffDownload} from './assert-handoff-download.mjs';
 const state=await mkdtemp(path.join(os.tmpdir(),'wx-workflow-ui-'));
 const output='test-results/workflows';await mkdir(output,{recursive:true});
 const server=await startLauncher({port:0,state});
@@ -69,6 +70,12 @@ try {
  assert.match(await qualification.innerText(),/补证已核验/);
  assert.match(await qualification.innerText(),/不记为代码修复/);
  checks.push('本地工作台的补证复查显示已核验，与代码整改完成分开');
+ for (const [title, round] of [['首次检查','D-01'], ['隐私整改复查','D-02'], ['账号补证复查','D-03']]) {
+  await page.getByRole('button',{name:new RegExp(title)}).click();
+  const report=JSON.parse(await readFile(path.join(state,'demo',round,'report.json'),'utf8'));
+  await assertHandoffDownload(page,report,path.join(output,round+'-handoff.md'));
+ }
+ checks.push('三轮页面实际下载与 CLI/文件导出逐字一致，含已完成事项、差异和核验依据');
  const imported=await page.evaluate(()=>structuredClone(reports.find(r=>r.fixture)));
  imported.run_id='IMPORTED-WORKFLOW-TEST';imported.target.name='外部报告（自动化测试夹具）';
  const importedFile=path.join(state,'external-report.json');await writeFile(importedFile,JSON.stringify(imported));
